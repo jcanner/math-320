@@ -538,66 +538,188 @@ Fill in the blank: The sample correlation measures the direction and strength of
 
 Word bank: –1, 0, 1, 100, causal relationship, confounder, correlation, linear relationship, non-linear relationship, quadratic, strength
 
+:::{.callout-tip collapse="true"}
+#### Answer
+
+a. linear relationship  
+b. -1  
+c. 1  
+:::
+
+
 #### Problem 2 
 Below are statements about the sample correlation between two numeric variables $X$ and $Y$. True or false?
 
 a. Its unit is the product of the unit of $X$ and the unit of $Y$.
 
+
+```{r}
+#| label: wrap-2-a
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 b. It quantifies only the linear relationship between $X$ and $Y$ in an observational study, and it quantifies the non-linear relationship between $X$ and $Y$ in an experimental study.
+
+
+```{r}
+#| label: wrap-2-b
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
 
 c. It verifies the causal relationship between $X$ and $Y$.
 
+
+```{r}
+#| label: wrap-2-c
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 d. It can be calculated when the sample covariance of $X$ and $Y$ and the sample standard deviations of $X$ and $Y$ are given.
 
+
+```{r}
+#| label: wrap-2-d
+#| echo: false
+checkdown::check_question(answer = "True",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 e. When the sample correlation is small (e.g., 0.1) and the sample size is large (e.g., 10,000), it can result in a statistically significant evidence for the linear relationship between $X$ and $Y$.
+
+
+```{r}
+#| label: wrap-2-e
+#| echo: false
+checkdown::check_question(answer = "True",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
 
 #### Problem 3 
 Fill in the blank: Let $X$ be an explanatory variable and $Y$ be a response variable. We say that $X$ and $Y$ have a(n) \[a\] relationship when the change of $X$ leads to the change of $Y$. If researchers control and randomly assign $X$ to a case to study this relationship with $Y$, it is referred to as a(n) \[b\]. Otherwise, it is referred as a(n) \[c\]. A third variable which is related to both $X$ and $Y$ in an observational study is called a(n) \[d\], and it may create an unexpected relationship between $X$ and $Y$ even when $X$ does not cause $Y$. Therefore, \[e\] does not imply \[f\].
 
 Word bank: causal, causation, confounding variable, correlation, covariance, experimental study, explanatory variable, linear relationship, non-linear relationship, observational study, response variable
 
+:::{.callout-tip collapse="true"}
+#### Answer
+
+a. causal  
+b. experimental study  
+c. observational study  
+d. confounding variable  
+e. correlation  
+f. causation  
+
+:::
+
 #### Problem 4 
 The dataset $\texttt{icecream.csv}$ is a sample of 30 randomly selected regions at random months between 1951 and 1953 in the United States. Each data point represents a region, and each column represents the average measure in the region. The column named $\texttt{cons}$ is the average consumption of ice cream per person (in pints), $\texttt{income}$ is the average weekly income per family (in dollars); $\texttt{price}$ is the average price of ice cream (dollars per pint); and $\texttt{temp}$ is the average temperature in the region (in Fahrenheit). Answer the following questions.
 
 a. Calculate the correlation between $\texttt{cons}$ and $\texttt{income}$.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.0479
+
+:::
+
 b. Calculate the correlation between $\texttt{cons}$ and $\texttt{price}$.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+-0.2596
+
+:::
 
 c. Calculate the correlation between $\texttt{cons}$ and $\texttt{temp}$.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.7756
+
+:::
+
 d. Calculate the correlation between $\texttt{temp}$ and $\texttt{cons}$.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.7756
+
+:::
+
 e. Calculate the correlation between $\texttt{cons}$ and $\texttt{cons}$.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+1
+:::
 
 For the following parts, let $\rho_{XY}$ be the true correlation between $X = \texttt{temp}$ (explanatory variable) and $Y = \texttt{cons}$ (response variable), and the objective is to test $H_0$: $\rho_{XY} = 0$ versus $H_1$: $\rho_{XY} > 0$ at a significance level of $\alpha = 0.05$.
 
 f. Report the p-value for the correlation test.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+~0 (< 0.0001)
+:::
+
 g. Multiple-choice: Which conclusion is most appropriate about the relationship between $\texttt{cons}$ and $\texttt{temp}$.
 
-\(A\) Higher temperature causes more ice cream consumption.
+```{r}
+#| label: wrap-4-g
+#| echo: false
+checkdown::check_question(answer = "The data suggest the positive linear relationship between ice cream consumption and temperature.",
+                          options = c("Higher temperature causes more ice cream consumption.",
+                                      "More ice consumption causes higher temperature.",
+                                      "The data suggest the positive linear relationship between ice cream consumption and temperature.",
+                                      "Due to the small sample size, there is a lack of statistical significance for the positive linear relationship."),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
-\(B\) More ice consumption causes higher temperature.
-
-\(C\) The data suggest the positive linear relationship between ice cream consumption and temperature.
-
-\(D\) Due to the small sample size, there is a lack of statistical significance for the positive linear relationship.
 
 h. Fill in the blank: It is an \[o... s...\] because researchers could not control the temperature of each region in the United States.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+observational study
+:::
+
 i. Multiple-choice: What does $\alpha = 0.05$ in the context?
 
-\(A\) If $\texttt{temp}$ and $\texttt{cons}$ are linearly related, we allowed a probability of 0.05 for concluding no linear relationship between them.
 
-\(B\) If $\texttt{temp}$ and $\texttt{cons}$ are not linearly related, we allowed a probability of 0.05 for concluding a positive linear relationship between them.
-
-\(C\) It is the probability that $\texttt{temp}$ and $\texttt{cons}$ have a positive linear relationship.
-
-\(D\) It is the probability that $\texttt{temp}$ and $\texttt{cons}$ have no linear relationship.
-
-\(E\) None of the above
-
-
+```{r}
+#| label: wrap-4-i
+#| echo: false
+checkdown::check_question(answer = "If temp and cons are not linearly related, we allowed a probability of 0.05 for concluding a positive linear relationship between them.",
+                          options = c("If temp and cons are linearly related, we allowed a probability of 0.05 for concluding no linear relationship between them.",
+                                      "If temp and cons are not linearly related, we allowed a probability of 0.05 for concluding a positive linear relationship between them.",
+                                      "It is the probability that temp and cons have a positive linear relationship.",
+                                      "It is the probability that temp and cons have no linear relationship.",
+                                      "None of the above"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 ## Assignment
 
@@ -650,15 +772,46 @@ axis( 2, seq( -100, 100, 200 ) )
 
 a. Multiple-choice: Which sample results in a sample correlation closest to +1?
 
-\(A\) Sample 1; (B) Sample 2; (C) Sample 3; (D) Sample 4
+```{r}
+#| label: asn-1-a
+#| echo: false
+checkdown::check_question(answer = "Sample 2",
+                          options = c("Sample 1",
+                                      "Sample 2",
+                                      "Sample 3",
+                                      "Sample 4"),
+                          button_label = "Check Your Answer", 
+                          type = "radio") 
+```            
 
 b. Multiple-choice: Which sample results in a sample correlation closest to –1?
 
-\(A\) Sample 1; (B) Sample 2; (C) Sample 3; (D) Sample 4
+```{r}
+#| label: asn-1-B
+#| echo: false
+checkdown::check_question(answer = "Sample 4",
+                          options = c("Sample 1",
+                                      "Sample 2",
+                                      "Sample 3",
+                                      "Sample 4"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+                          
+```    
 
 c. Multiple-choice: Which sample results in a sample correlation closest to 0?
 
-\(A\) Sample 1; (B) Sample 2; (C) Sample 3; (D) Sample 4
+```{r}
+#| label: asn-1-c
+#| echo: false
+checkdown::check_question(answer = "Sample 3",
+                          options = c("Sample 1",
+                                      "Sample 2",
+                                      "Sample 3",
+                                      "Sample 4"),
+                          button_label = "Check Your Answer", 
+                          type = "radio") 
+```    
 
 #### Problem 2 
 Suppose we have five hypothetical samples as follows:
@@ -675,32 +828,105 @@ Suppose we have five hypothetical samples as follows:
 
 a. Calculate T statistic for Sample 1.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+3.5762
+:::
+  
+
 b. Which sample provides the strongest evidence for a positive linear relationship between $X$ and $Y$?
 
-\(A\) Sample 1; (B) Sample 2; (C) Sample 3; (D) Sample 4; (E) Sample 5
+```{r}
+#| label: asn-2-b
+#| echo: false
+checkdown::check_question(answer = "Sample 3",
+                          options = c("Sample 1",
+                                      "Sample 2",
+                                      "Sample 3",
+                                      "Sample 4",
+                                      "Sample 5"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```    
 
 c. Which sample provides the strongest evidence for a negative linear relationship between $X$ and $Y$?
 
-\(A\) Sample 1; (B) Sample 2; (C) Sample 3; (D) Sample 4; (E) Sample 5
+```{r}
+#| label: asn-2-c
+#| echo: false
+checkdown::check_question(answer = "Sample 4",
+                          options = c("Sample 1",
+                                      "Sample 2",
+                                      "Sample 3",
+                                      "Sample 4",
+                                      "Sample 5"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+``` 
+
 
 #### Problem 3 
 The dataset $\texttt{Guber99.csv}$ provides information about expenditures of public elementary and secondary schools and SAT scores in the 50 states for the academic year of 1994-95. It is a state-level data, and each row is the average measure of each state. The column $\texttt{verbal}$ is the average SAT verbal score in each state, $\texttt{math}$ is the average SAT math score in each state, $\texttt{perctakers}$ is the percent of eligible students who took SAT in each state, and $\texttt{expendpp}$ is the annual expenditure in public elementary and secondary schools (in \$1,000 per student). The researchers want to know whether the state-average SAT math score can be explained by expenditures of public elementary and secondary schools. It is believed that public education spending should help students' math skills measured by the SAT math score. Answer the following questions.
 
 a. Multiple-choice: Which column represents the explanatory variable of interest?
 
-\(A\) $\texttt{verbal}$; (B) $\texttt{math}$; (C) $\texttt{perctakers}$; (D) $\texttt{expendpp}$
+```{r}
+#| label: asn-3-a
+#| echo: false
+checkdown::check_question(answer = "expendpp",
+                          options = c("verbal",
+                                      "math",
+                                      "perctakers",
+                                      "expendpp"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+``` 
 
 b. Multiple-choice: Which column represents the response variable of interest?
 
-\(A\) $\texttt{verbal}$; (B) $\texttt{math}$; (C) $\texttt{perctakers}$; (D) $\texttt{expendpp}$
+```{r}
+#| label: asn-3-b
+#| echo: false
+checkdown::check_question(answer = "math",
+                          options = c("verbal",
+                                      "math",
+                                      "perctakers",
+                                      "expendpp"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+``` 
 
 c. Multiple-choice: Let $X$ and $Y$ denote the explanatory variable and response variable of interest, respectively. Which of the following represents the null hypothesis for the correlation test?
 
 \(A\) $\rho_{XY} = 0$, (B) $\rho_{XY} > 0$, (C) $\rho_{XY} < 0$, (D) $\rho_{XY} \ne 0$
 
+```{r}
+#| label: asn-3-c
+#| echo: false
+checkdown::check_question(answer = "A",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+``` 
+
 d. Multiple-choice: Which of the following represents the alternative hypothesis for the correlation test?
 
 \(A\) $\rho_{XY} = 0$, (B) $\rho_{XY} > 0$, (C) $\rho_{XY} < 0$, (D) $\rho_{XY} \ne 0$
+
+```{r}
+#| label: asn-3-d
+#| echo: false
+checkdown::check_question(answer = "B",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+``` 
 
 e. Multiple-choice: Choose the best description about this study.
 
@@ -714,14 +940,62 @@ e. Multiple-choice: Choose the best description about this study.
 
 \(E\) It can be either study depending on how we analyze the data.
 
+
+```{r}
+#| label: asn-3-e
+#| echo: false
+checkdown::check_question(answer = "C",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D",
+                                      "E"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+``` 
+
 f. Report the p-value for the correlation test.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+0.9936
+:::
+  
 
 g. State the conclusion in the context at a significance level of $\alpha = 0.05$. (Use the concluding statements in the case studies as a template.)
 
+
+:::{.callout-tip collapse="true"}
+#### Answer
+The sample correlation –0.349 indicates a moderate negative correlation between $\texttt{expendpp}$ (state spending in \$1,000 per student) and $\texttt{math}$ (state average SAT math score). At a significance level of $\alpha = 0.05$, the result is that there is no evidence against the null in favor of the alternative for a positive correlation (T = –2.5837, DF = 48, and p = 0.9936). The observed data (R = –0.345 and T = –2.5837) is evidence for a negative correlation between $\texttt{expendpp}$ and $\texttt{math}$, rather than a positive correlation (the alternative hypothesis).
+:::
+
+
 h. Provide the scatterplot of $\texttt{expendpp}$ (x-axis) and $\texttt{perctakers}$ (y-axis). Calculate their sample correlation.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+0.5926
+:::
 
 i. Provide the scatterplot of $\texttt{perctakers}$ (x-axis) and $\texttt{math}$ (y-axis).Calculate their sample correlation.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+-0.8694
+:::
+
 j. Provide the scatterplot of $\texttt{expendpp}$ (x-axis) and $\texttt{math}$ (y-axis). Calculate their sample correlation.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+-0.3494
+:::
+
 k. If you conducted the correlation test correctly in the previous part, you would not find evidence in favor of the alternative hypothesis. Instead, the observed direction of the linear relationship between $X$ and $Y$ is the opposite of the alternative hypothesis. Explain this weird result by summarizing your findings in the previous parts. (You are recommended to use the following key words: observational study, explanatory variable, response variable, confounding variable, correlation, causation.)
+
+
+:::{.callout-tip collapse="true"}
+#### Answer
+This is an observation study that the researchers could not control (randomize) the level of $\texttt{expenditure}$ in each state. In the scatterplot, it appears that $\texttt{perctakers}$ is positively related with the explanatory variable ($\texttt{expenditure}$) and is negatively related with the response variable ($\texttt{math}$), so it is a confounding variable. In other words, more spending is related to more students taking SAT, but more students taking SAT is related to lower average SAT score in the state. Because of the confounding variable, the explanatory variable ($\texttt{expenditure}$) and response variable ($\texttt{math}$) appear to have a negative relationship. It is just a correlation, not a causation, and the correlation test does not verify causation.
+:::

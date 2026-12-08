@@ -615,7 +615,7 @@ q. State the conclusion in the context. Your concluding statement shall include:
 #### Problem 2
 The dataset $\texttt{cigarettes.csv}$ was collected in 1992, and it includes 46 states in the United States. The column $\texttt{packs}$ is the annual average number of cigarette packs consumed per person older than 16, and the column $\texttt{price}$ is the average price of one pack of cigarettes. Note that each row is a state-level average. The researchers hypothesized that the cigarette consumption and cigarette price are inversely related. Let $Y$ be the response variable and $X$ be the explanatory variable, and assume $\mu_Y = \beta_0 + \beta_1 X$.
 
-Download data here: [cigarettes.csv](dcigarettes.csv.csv)
+Download data here: [cigarettes.csv](cigarettes.csv)
 
 
 a. Multiple-choice: Which column name represents the response variable?

@@ -1,0 +1,202 @@
+---
+title: "Regression Activity"
+format: html
+execute:
+  echo: true
+  warning: false
+  message: false
+embed-resources: true
+---
+
+```{r}
+#| label: setup-checkdown
+#| include: false
+library(checkdown)
+library(ggformula)
+library(mosaic)
+library(tidyverse)
+ggalttext::enable_auto_alt_text()
+theme_set(theme_light())
+options(ggplot2.continuous.color = scale_color_viridis_c, 
+        ggplot2.continuous.fill = scale_fill_viridis_c,
+        ggplot2.discrete.color = scale_color_viridis_d,
+        ggplot2.discrete.fill = scale_fill_viridis_d)
+```
+
+```{r}
+#| label: load-packages
+# should be typical packages used in class for graphs and summary stats
+library(tidyverse)
+library(ggformula)
+library(mosaic)
+```
+
+
+
+## Data Description
+Our data set contains information from the Ames Assessor's Office used in computing assessed values for individual residential properties sold in Ames, IA from 2006 to 2010. See [here](https://jse.amstat.org/v19n3/decock/DataDocumentation.txt) for detailed variable descriptions.
+
+
+```{r}
+#| lable: read-data-ames
+ames <- read_csv("data/ames.csv", show_col_types = FALSE)
+```
+
+We are going to focus on the following two variables:  
+
+- `price`: Sale price in USD.
+- `area`: Above grade (ground) living area square feet.
+
+
+## Summary Statistics and Data Visualizations
+Calculate and interpret the appropriate summary statistics for the data. This should include the basic summary stats for the explanatory (`area`) and response (`price`) variable, as well as the correlation for the two variables.  
+
+```{r}
+#| label: summary-stats
+df_stats(~price, data = ames)
+df_stats(~area, data = ames)
+cor(price ~ area, data = ames)
+```
+
+
+
+Create a plot with for the relationship between `price` and `area`, with a linear model overlaid. Describe what you notice about the relationship.  
+```{r}
+#| label: scatterplot
+gf_point(price ~ area, data = ames,
+         xlab = "Area of Living Space (square feet)",
+         ylab = "Selling Price (USD)") |> 
+  gf_lm()
+
+```
+
+
+
+## Building a Model
+We are going to build a linear model to see if we can predict `price` of homes in Ames, IA, based on the `area` of the home. Complete the following code.
+
+```{r}
+#| label: model
+model_price <- lm(price ~ area, data = ames)
+summary(model_price)
+```
+
+
+Write out the model below and interpret the following:  
+
+- y-intercept  
+- slope  
+
+
+
+Set up the null and alternative hypothesis verbally and symbolically ($>$, $<$, and $\neq$ might be useful symbols):  
+
+$H_0: \beta_1 = 0$  
+
+$H_1: \beta_1 \neq 0$  
+
+
+Interpret the p-value in context of the scenario.  
+
+
+
+
+Evaluate the strength of evidence against the null hypothesis in the context of the scenario.  
+
+
+
+
+Interpret the $R^2$ value (coefficient of determination) in the context of the scenario. How well does our model fit our data?  
+
+
+
+
+## Check the Conditions for Inference
+Here is the basic structure of the code needed to check the conditions for using the t-distribution as a model of the null distribution for inference.   
+
+
+```{r}
+#| label: conditions
+# add the number needed where the space is to produce the right graph
+plot(model_price, 1, add.smooth = FALSE)  #check equal variance and independence of residuals
+plot(model_price, 2)  #check normality of residuals
+plot(model_price, 5)  #check for outliers
+```
+
+
+Evaluate each plot for the relevant conditions. Then determine if we can trust the results of our inference.  
+
+
+
+
+
+
+## (If Time) Evaluating impact of Outliers
+There were some obvious outliers in our data, specifically we had some homes that were very expenses. we are going to remove those data points and use the new data set to rerun our analysis and see what is impacted.  
+
+```{r}
+#| label: create-new-data
+ames_2 <- ames |> 
+  filter(area < 4000)
+```
+
+
+```{r}
+#| label: summary-stats-2
+df_stats(~price, data = ames_2)
+df_stats(~area, data = ames_2)
+cor(price ~ area, data = ames_2)
+```
+
+
+
+Create a plot with for the relationship between `price` and `area`, with a linear model overlaid. Describe what you notice about the relationship.  
+```{r}
+#| label: scatterplot-2
+gf_point(price ~ area, data = ames_2,
+         xlab = "Area of Living Space (square feet)",
+         ylab = "Selling Price (USD)") |> 
+  gf_lm()
+
+```
+
+
+```{r}
+#| label: model-2
+model_price_2 <- lm(price ~ area, data = ames_2)
+summary(model_price_2)
+```
+
+
+```{r}
+#| label: conditions-2
+# add the number needed where the space is to produce the right graph
+plot(model_price_2, 1, add.smooth = FALSE)  #check equal variance and independence of residuals
+plot(model_price_2, 2)  #check normality of residuals
+plot(model_price_2, 5)  #check for outliers
+```
+
+
+
+
+
+## Next Steps 
+
+One of the issues that we have not addressed is that there are many other variables in the data that may help improve both our predictions and our conditions for our test. Here is a model with both `area` and `Overall.Qual` (overall quality). How did our model change? 
+
+```{r}
+#| lable: model-more
+
+model_more <- lm(price ~ area + Overall.Qual, data = ames)
+summary(model_more)
+plot(model_more, 1, add.smooth = FALSE)
+plot(model_more, 2)
+```
+
+
+
+
+
+
+
+

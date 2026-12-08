@@ -93,7 +93,10 @@ website:
         text: "Correlation Analysis"  
       - href: note-outlines/20-linear-models.qmd
         text: "Regression Analysis"  
-        
+      - href: note-outlines/21-linear-models-practice-key.qmd
+        text: "Regression Analysis R Activity Key"  
+
+       
 format:
   html:
     lang: en
