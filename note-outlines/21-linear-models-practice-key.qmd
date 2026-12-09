@@ -60,6 +60,8 @@ cor(price ~ area, data = ames)
 
 
 
+
+
 Create a plot with for the relationship between `price` and `area`, with a linear model overlaid. Describe what you notice about the relationship.  
 ```{r}
 #| label: scatterplot

@@ -906,6 +906,11 @@ p. True or false: There is at least one highly influential point according to th
 
 q. State the conclusion in the context. Your concluding statement shall include: concluding statement of the hypothesis testing (including T, DF, and p), interpretations of the point estimate and 95% CI, interpretation of R-square, and linear model conditions.
 
+
+Note that the data are state-level averages (not individual cigarette consumers). At a significance level of $\alpha = 0.05$, it is statistically significant that the expected annual average cigarette consumption decreases with respect to the average price of cigarettes (T = –4.18, DF = 44, and p < 0.0001). When we compare two states with a 1-dollar difference in the average price of cigarettes, the difference in the expected annual average cigarette consumption is –42.27 packs, and we are 95% confident that the difference is between –62.65 and –21.89. About 28.4% of the variation in the annual average cigarette consumption (packs) is explained by the average price of cigarettes in the state-level data under the linear model. There is some degree of evidence of violating the linearity and constant variance assumptions, and there is one highly influential state (KY).
+
+
+
 #### Problem 3
 This problem is continued from Problem 2. You probably have identified one highly influential point (the $15^{\mathrm{th}}$ state in the data). We can re-estimate $\beta_0$ and $\beta_1$ after removing the influential point as follows.
 
@@ -923,4 +928,6 @@ a. As of 1992, the average price of one pack of cigarettes was \$2.31 in one sta
 b. If the average price increases by \$0.25 in the state (\$2.56 per pack), what is the annual average number of packs consumed per person?
 
 c. Suppose there is a group of "average tobacco consumers" who consume the annual average number of packs. Is it possible to raise tobacco company's revenues and reduce tobacco consumption simultaneously for this group of people? Explain based on your calculations in parts a and b.
+
+Suppose the average price of one pack of cigarettes is $2.31 in one state. According to the model estimate, the annual average number of packs consumed per person is expected to be $181.31048 - 32.35564(2.31) = 106.569$, and the expected revenue is $2.31 $\times$ 106.569 = $246.17 per person. Now, suppose the average price increases to $2.56 in the state. The annual average number of packs consumed per person is expected to be $181.31048 - 32.35564(2.56) = 98.48$, and the expected revenue is $2.56 $\times$ 98.48 = $252.11 per person. To this end, it appears to be possible to achieve both higher revenues and lower tobacco consumption.
 
