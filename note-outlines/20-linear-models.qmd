@@ -314,6 +314,7 @@ $$ R^2 = \frac{ \texttt{SS}_{E, 0} - \texttt{SS}_{E, 1} }{ \texttt{SS}_{E, 0} } 
 It is interpreted as the proportion of variance of $Y$ explained by $X$ under the linear model. It is a measure between 0 and 1, and a high value of R-square implies that the linear model is good at explaining the variability of $Y$ by $X$.
 
 ```{r}
+#| label: r-square-calc
 r_square = 1 - sse1 / sse0
 r_square
 ```
@@ -323,6 +324,7 @@ In the car experiment, under the linear model, about 65.1% of the variance of st
 The R-square can be calculated using the $\texttt{rsquared}$ function as shown below.
 
 ```{r}
+#| label: r-square-extract
 rsquared( summary(model_cars) )
 ```
 
@@ -347,6 +349,7 @@ In addition to the linearity condition, there are normality condition, constant 
 The **linearity condition** simply implies that $\mu_Y$ is a linear function of $X$, that is $\mu_Y = \beta_0 + \beta_1 X$. (There is a more broad meaning of the linearity condition, and it is not discussed here.) If this condition fails, the interpretation of $\beta_1$ will be inaccurate, and there will be biased estimation of $\mu_Y$ given $X$. The linearity can be assessed visually as follows.
 
 ```{r}
+#| label: linearity-dist
 gf_point( dist ~ speed, data = cars,
       title = "Scatterplot of X and Y",
       xlab = "Speed (mph)",
@@ -438,7 +441,7 @@ gf_point( brain ~ body, data = animal,
       ylab = "Brain weight (g)" ) |> 
   gf_lm()### scatterplot
 ```
-Here are the other condtion plots:
+Here are the other condition plots:
 ```{r}
 #| label: conditions-animal
 plot(model_animal, 1, add.smooth = FALSE)
@@ -465,95 +468,161 @@ Download data here: [bac.csv](data/bac.csv)
 
 a. Multiple-choice: Which of the following column names of $\texttt{bac.csv}$ is the response variable?
 
-\(A\) $\texttt{id}$
 
-\(B\) $\texttt{beers}$
+```{r}
+#| label: wrap-1-a
+#| echo: false
+checkdown::check_question(answer = "bac",
+                          options = c("id",
+                                      "beers",
+                                      "bac",
+                                      "All of the above",
+                                      " None of the above"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
-\(C\) $\texttt{bac}$
 
-\(D\) All of the above
-
-\(E\) None of the above
 
 b. Multiple-choice: Which is the explanatory variable?
 
-\(A\) $\texttt{id}$
 
-\(B\) $\texttt{beers}$
-
-\(C\) $\texttt{bac}$
-
-\(D\) All of the above
-
-\(E\) None of the above
+```{r}
+#| label: wrap-1-b
+#| echo: false
+checkdown::check_question(answer = "beers",
+                          options = c("id",
+                                      "beers",
+                                      "bac",
+                                      "All of the above",
+                                      " None of the above"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 c. Calculate the sample size.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+16
+:::
+
 d. Calculate the sample range of $\texttt{beer}$. (Recall: range = maximum – minimum)
+
+:::{.callout-tip collapse="true"}
+8
+:::
 
 e. Using the fitted line, estimate the difference in the expected BAC per 12-ounce of beer.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.0117
+:::
+
 f. Multiple-choice: Which of the following is the p-value for testing $H_0$: $\beta_1 = 0$ versus $H_1$: $\beta_1 > 0$?
 
-\(A\) 0.299043
+```{r}
+#| label: wrap-1-f
+#| echo: false
+checkdown::check_question(answer = "0.000021",
+                          options = c("0.149521",
+                                      "0.149521",
+                                      "0.0042",
+                                      "0.000042",
+                                      "0.000021"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
-\(B\) 0.149521
-
-\(C\) 0.0042
-
-\(D\) 0.000042
-
-\(E\) 0.000021
 
 g. Calculate the lower bound of 95% CI for the slope.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.0112
+:::
+
 h. Calculate the lower bound of 95% CI for the slope.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+0.0242
+:::
 
 i. Multiple-choice: Let $(L, U)$ be the 95% CI calculated in the previous parts. Which of the following is a correct interpretation of the 95% CI?
 
-\(A\) 95% of college students will have BAC between $L$ and $U$ at a confidence level of 0.95.
-
-\(B\) 95% of college students will see an increase of BAC between $L$ and $U$ per 12-ounce of beer.
-
-\(C\) The true difference in the expected BAC is between $L$ and $U$ per 12-ounce of beer at a confidence level of 0.95.
-
-\(D\) (A) and (C)
-
-\(E\) (B) and (C)
+```{r}
+#| label: wrap-1-i
+#| echo: false
+checkdown::check_question(answer = "The true difference in the expected BAC is a single value between $L$ and $U$ per 12-ounce of beer at a confidence level of 0.95.",
+                          options = c("95% of college students will have BAC between $L$ and $U$ at a confidence level of 0.95.",
+                                      "95% of college students will see an increase of BAC between $L$ and $U$ per 12-ounce of beer.",
+                                      "The true difference in the expected BAC is a single value between $L$ and $U$ per 12-ounce of beer at a confidence level of 0.95.",
+                                      "(A) and (C)",
+                                      "(B) and (C)"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 j. Using the fitted line, estimate the expected BAC when a college student drinks 100 ounces of beer.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.1306
+:::
+
 k. DUI is defined as BAC above 0.01% for drivers under 21 years old. Using the fitted line, estimate the minimum amount of beer [in ounces]{.underline} that will results in DUI under 21 years old.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+18.4117
+:::
 
 l. Calculate the R-square. (It must be between 0 and 1, not in percent.)
 
+:::{.callout-tip collapse="true"}
+#### Answer
+0.7096
+:::
+
 m. Multiple-choice: Which of the following best describes the interpretation of R-square in the context?
 
-\(A\) the proportion of the variance of BAC unexplained by the amount of beer
-
-\(B\) the proportion of the variance of the amount of beer unexplained by BAC
-
-\(C\) the proportion of the mean of BAC explained by the amount of beer
-
-\(D\) the proportion of the mean of the amount of beer explained by BAC
-
-\(E\) the proportion of the variance of BAC explained by the amount of beer
-
-\(F\) the proportion of the variance of the amount of beer explained by BAC
+```{r}
+#| label: wrap-1-m
+#| echo: false
+checkdown::check_question(answer = "the proportion of the variance of BAC explained by the (linear model with) the amount of beer",
+                          options = c("the proportion of the variance of BAC unexplained by the amount of beer",
+                                      "the proportion of the variance of the amount of beer unexplained by BAC",
+                                      "the proportion of the mean of BAC explained by the amount of beer",
+                                      "the proportion of the mean of the amount of beer explained by BAC",
+                                      "the proportion of the variance of BAC explained by the (linear model with) the amount of beer",
+                                      "the proportion of the variance of the amount of beer explained by BAC"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 n. Multiple-choice: Which of the following linear model conditions appears to be violated most severely?
 
-\(A\) linearity condition
-
-\(B\) constant variance condition
-
-\(C\) normality condition
-
-\(D\) independence condition
-
-\(E\) All of the above
+```{r}
+#| label: wrap-1-n
+#| echo: false
+checkdown::check_question(answer = "linearity condition",
+                          options = c("linearity condition",
+                                      "constant variance condition",
+                                      "normality condition",
+                                      "independence condition",
+                                      "All of the above"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 o. How many highly influential points are detected according to the Cook's distance?
+
+:::{.callout-tip collapse="true"}
+#### Answer
+1
+:::
 
 ## Assignment
 
@@ -565,26 +634,110 @@ Francis Galton (1822-1911) believed that human's physical characteristics inheri
 Download data here: [Galton.csv](data/Galton.csv)
 
 
-
 a. Multiple-choice: Which column name represents the response variable?
 
-\(A\) $\texttt{father}$; (B) $\texttt{mother}$; (C) $\texttt{midparent}$; (D) $\texttt{sex}$; (E) $\texttt{child}$
+```{r}
+#| label: asn-1-a
+#| echo: false
+checkdown::check_question(answer = "child",
+                          options = c("father",
+                                      "mother",
+                                      "midparent",
+                                      "sex",
+                                      "child"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 b. Multiple-choice: Which column name represents the explanatory variable?
 
 \(A\) $\texttt{father}$; (B) $\texttt{mother}$; (C) $\texttt{midparent}$; (D) $\texttt{sex}$; (E) $\texttt{child}$
 
+```{r}
+#| label: asn-1-b
+#| echo: false
+checkdown::check_question(answer = "midparent",
+                          options = c("father",
+                                      "mother",
+                                      "midparent",
+                                      "sex",
+                                      "child"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
+
 c. Multiple-choice: Which of the following represents the null hypothesis $H_0$?
 
 \(A\) $\beta_0 = 0$; (B) $\beta_0 > 0$; (C) $\beta_0 < 0$; (D) $\beta_0 \ne 0$; (E) $\beta_1 = 0$; (F) $\beta_1 > 0$; (G) $\beta_1 < 0$; (H) $\beta_1 \ne 0$
+
+
+```{r}
+#| label: asn-1-c
+#| echo: false
+checkdown::check_question(answer = "E",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D",
+                                      "E",
+                                      "F",
+                                      "G",
+                                      "H"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
+
 
 d. Multiple-choice: Which of the following represents the alternative hypothesis $H_1$?
 
 \(A\) $\beta_0 = 0$; (B) $\beta_0 > 0$; (C) $\beta_0 < 0$; (D) $\beta_0 \ne 0$; (E) $\beta_1 = 0$; (F) $\beta_1 > 0$; (G) $\beta_1 < 0$; (H) $\beta_1 \ne 0$
 
+
+```{r}
+#| label: asn-1-d
+#| echo: false
+checkdown::check_question(answer = "F",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D",
+                                      "E",
+                                      "F",
+                                      "G",
+                                      "H"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
+
+
+
 e. Provide the scatterplot and superimpose the fitted line. (Include the title and labels with units.)
 
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: 1-e
+galton <- read_csv("data/Galton.csv", show_col_types = FALSE)
+
+gf_point(child ~ midparent, data = galton,
+         xlab = "The Midpoint Height of Both Parents (inches)",
+         ylab = "Height of the Child (inches") |> 
+  gf_lm()
+```
+:::
+
 f. Report the p-value for the hypothesis testing for the parameter of interest.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: 1-f
+model_child <- lm(child ~ midparent, data = galton)
+summary(model_child)
+```
+
+p-value < 0.0001
+:::
 
 g. Multiple-choice: What is the conclusion at a significance level of $\alpha = 0.05$?
 
@@ -592,25 +745,114 @@ g. Multiple-choice: What is the conclusion at a significance level of $\alpha = 
 
 \(B\) $H_1$
 
+:::{.callout-tip collapse="true"}
+#### Answer
+Very strong evidence against the null in favor of the alternative...
+:::
+
 h. Calculate the lower bound of 95% CI for the slope.
+:::{.callout-tip collapse="true"}
+#### Answer
+0.5162
+
+:::
+
 
 i. Calculate the lower bound of 95% CI for the slope.
+:::{.callout-tip collapse="true"}
+#### Answer
+0.7582
+
+:::
 
 j. Calculate the R-square.
+:::{.callout-tip collapse="true"}
+#### Answer
+0.1037
+:::
 
 k. Provide graphics to assess the four linear model conditions.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: 1-k
+#| layout-ncol: 3
+plot(model_child, 1, add.smooth = FALSE)
+plot(model_child, 2)
+plot(model_child, 5)
+```
+:::
+
 l. True or false: There is strong evidence of violating the linearity condition.
+
+```{r}
+#| label: asn-1-l
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 
 m. True or false: There is strong evidence of violating the constant condition.
 
-n. True or false: The Shapiro-Wilk test results in a p-value less than 0.05, but violation of normality condition is tolerable because the sample size is larger than 30.
+```{r}
+#| label: asn-1-m
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
+n. True or false: There is evidence of violating the normality condition, but violation of normality condition is tolerable because the sample size is larger than 30.
+
+```{r}
+#| label: asn-1-n
+#| echo: false
+checkdown::check_question(answer = "True",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
 
 o. True or false: There is strong evidence of violating the independence condition.
 
+```{r}
+#| label: asn-1-o
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 p. True or false: There is at least one highly influential point according to the Cook's distance.
 
+```{r}
+#| label: asn-1-p
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 q. State the conclusion in the context. Your concluding statement shall include: concluding statement of the hypothesis testing (including T, DF, and p), interpretations of the point estimate and 95% CI, interpretation of R-square, and linear model conditions.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+Based on a sample of 926 subjects collected by Galton, at a significance level of $\alpha = 0.05$, it is statistically discernable that the child's height (when he/she grows up) and parents' height (measured by the midparent formula) have a positive linear relationship (T = 10.337, DF = 924, and p < 0.0001). We estimate that the expected child's height increases by 0.6372 inches per one inch increase in the midparent height, and we are 95% confident that the true slope (the expected child's height per one inch increase in the midparent height) is a single value between 0.516 and 0.758. About 10.4% of the variation in the child's height is explained by the midparent height under the linear model. The linearity, constant variance, and independence assumptions appear to be plausible. The normality assumption is violated, but it is not a concern because of the large sample size (n = 926).
+:::
+
+
 
 #### Problem 2
 The dataset $\texttt{cigarettes.csv}$ was collected in 1992, and it includes 46 states in the United States. The column $\texttt{packs}$ is the annual average number of cigarette packs consumed per person older than 16, and the column $\texttt{price}$ is the average price of one pack of cigarettes. Note that each row is a state-level average. The researchers hypothesized that the cigarette consumption and cigarette price are inversely related. Let $Y$ be the response variable and $X$ be the explanatory variable, and assume $\mu_Y = \beta_0 + \beta_1 X$.
@@ -674,7 +916,7 @@ cigar2 <- cigar |>
   filter(packs < 200)
 ```
 
-It has been debatable whether cigarette taxation can raise tobacco company's revenues and reduce tobacco consumption simultaneously. Under the linearity condition, rerun the analysys using the filtered data to estimate $\beta_0$ and $\beta_1$ to answer the following questions.
+It has been debatable whether cigarette taxation can raise tobacco company's revenues and reduce tobacco consumption simultaneously. Under the linearity condition, rerun the analysis using the filtered data to estimate $\beta_0$ and $\beta_1$ to answer the following questions.
 
 a. As of 1992, the average price of one pack of cigarettes was \$2.31 in one state. Estimate the annual average number of packs consumed per person.
 
