@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,15 +68,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../note-outlines/17-multiple-comparisons.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-142d9687c3f711bd3ef1b6bce998d27f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a00848ed57fe9097555b5bd7c001b509.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -123,7 +122,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -458,8 +457,8 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlY2hvIjpmYWxzZSwiZWRpdCI6ZmFsc2UsImV2YWwi
 </ol>
 <p>To illustrate the idea of why we can check the normality of residuals let’s look at a simple data set.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>toy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/toy.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(toy, <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>toy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/toy.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(toy, <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 12 × 2
    response treat
@@ -479,18 +478,18 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlY2hvIjpmYWxzZSwiZWRpdCI6ZmFsc2UsImV2YWwi
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(response <span class="sc">~</span> treat, <span class="at">data =</span> toy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(response <span class="sc">~</span> treat, <span class="at">data =</span> toy)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  response treat   min      Q1 median      Q3   max    mean       sd n missing
 1 response     1  5.52  6.1725   7.80  9.5250 10.47  7.8975 2.328481 4       0
 2 response     2 11.29 13.1425  14.44 15.3675 16.11 14.0700 2.088748 4       0
 3 response     3 26.16 27.8850  28.67 29.1725 30.05 28.3875 1.630284 4       0</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(response <span class="sc">~</span> <span class="fu">factor</span>(treat), </span>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(response <span class="sc">~</span> <span class="fu">factor</span>(treat), </span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">data =</span> toy,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">"Treatment"</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">ylab =</span> <span class="st">"Response"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">width =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">width =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -501,8 +500,8 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlY2hvIjpmYWxzZSwiZWRpdCI6ZmFsc2UsImV2YWwi
 </div>
 <p>Here is our analysis of variance:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>aov_toy <span class="ot">&lt;-</span> <span class="fu">aov</span>(response <span class="sc">~</span> <span class="fu">factor</span>(treat), <span class="at">data =</span> toy)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(aov_toy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>aov_toy <span class="ot">&lt;-</span> <span class="fu">aov</span>(response <span class="sc">~</span> <span class="fu">factor</span>(treat), <span class="at">data =</span> toy)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(aov_toy)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
@@ -516,13 +515,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p>A residual is just the difference between a data value and the sample mean of its group. If the data is from a normal distribution then <span class="math inline">\(x_i - \bar{x} \sim N(0, MSE)\)</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>toy <span class="sc">|&gt;</span> </span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>toy <span class="sc">|&gt;</span> </span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treat) <span class="sc">|&gt;</span> </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group_avg =</span> <span class="fu">mean</span>(<span class="sc">~</span>response)) <span class="sc">|&gt;</span> </span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">residual =</span> response <span class="sc">-</span> group_avg,</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">standardized_residuals =</span> (residual<span class="sc">/</span><span class="fu">sd</span>(<span class="sc">~</span>residual))) <span class="sc">|&gt;</span> </span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 12 × 5
    response treat group_avg residual standardized_residuals
@@ -543,7 +542,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p>The fastest way to plot a QQ plot for the residuals is to pull it from the output of the <code>aov()</code> function.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aov_toy, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aov_toy, <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -560,7 +559,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h4 data-number="1.2.1" class="anchored" data-anchor-id="graphic-test"><span class="header-section-number">1.2.1</span> Graphic Test</h4>
 <p>We can test the condition of the homogeneity (equality) of variances, or the condition that population variances are equal using the Residual vs.&nbsp;Fitted Plot. The graphic test is a residual plot. In general, the equal variance condition is satisfied if the residuals are similarly spread around zero, indicating equal dispersion of the values in each group about their respective means.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aov_toy, <span class="dv">1</span>, <span class="at">add.smooth =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aov_toy, <span class="dv">1</span>, <span class="at">add.smooth =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -586,8 +585,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h2 data-number="2" class="anchored" data-anchor-id="case-study-exam-scores-and-seats"><span class="header-section-number">2</span> Case Study: Exam Scores and Seats</h2>
 <p>College students choose their seats in the classroom, and they tend to choose the same seat or nearby throughout the semester. A professor, who does not designate students’ seats, hypothesized that their final exam scores differ by seating rows. The dataset <span class="math inline">\(\texttt{seat.csv}\)</span> is a sample of <span class="math inline">\(m = 21\)</span> students. The column <span class="math inline">\(\texttt{score}\)</span> is the final exam score of each student (numeric variable), and the column <span class="math inline">\(\texttt{seat}\)</span> is the student’s seat (<span class="math inline">\(\texttt{Front}\)</span>, <span class="math inline">\(\texttt{Middle}\)</span>, and <span class="math inline">\(\texttt{Back}\)</span>). The variable <span class="math inline">\(\texttt{seat}\)</span> can be treated as an ordinal categorical variable, and we can order the three levels using the <span class="math inline">\(\texttt{factor}\)</span> function. (Otherwise, it is ordered as <span class="math inline">\(\texttt{Back}\)</span>, <span class="math inline">\(\texttt{Front}\)</span>, and <span class="math inline">\(\texttt{Middle}\)</span> alphabetically.)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>exam_score <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/seat.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="do">### read csv file</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(exam_score)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>exam_score <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/seat.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="do">### read csv file</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(exam_score)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 3
      id score seat 
@@ -599,9 +598,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 5     5    85 Front
 6     6    79 Front</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#reorder seat types</span></span>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#reorder seat types</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>exam_score <span class="ot">&lt;-</span> exam_score <span class="sc">|&gt;</span> </span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">seat =</span> <span class="fu">factor</span>(seat, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Front"</span>, <span class="st">"Middle"</span>, <span class="st">"Back"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">seat =</span> <span class="fu">factor</span>(seat, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Front"</span>, <span class="st">"Middle"</span>, <span class="st">"Back"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="data-collection" class="level3" data-number="2.1">
 <h3 data-number="2.1" class="anchored" data-anchor-id="data-collection"><span class="header-section-number">2.1</span> Data Collection</h3>
@@ -612,19 +611,19 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="summary-statistics" class="level3" data-number="2.2">
 <h3 data-number="2.2" class="anchored" data-anchor-id="summary-statistics"><span class="header-section-number">2.2</span> Summary Statistics</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(score <span class="sc">~</span> seat, <span class="at">data =</span> exam_score) <span class="do">### descriptive statistics</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(score <span class="sc">~</span> seat, <span class="at">data =</span> exam_score) <span class="do">### descriptive statistics</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  response   seat min    Q1 median    Q3 max     mean       sd n missing
 1    score  Front  79 86.50     89 92.00 100 89.28571 6.626067 7       0
 2    score Middle  72 76.75     79 87.75  94 81.75000 7.685794 8       0
 3    score   Back  63 76.00     77 84.00  88 77.83333 8.908797 6       0</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(score <span class="sc">~</span> seat, <span class="at">data =</span> exam_score,</span>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(score <span class="sc">~</span> seat, <span class="at">data =</span> exam_score,</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Final Exam Score by Seating Row"</span>,</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Final Exam Score"</span>,</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Seating Row"</span>,</span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -643,8 +642,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 data-number="2.4" class="anchored" data-anchor-id="anova"><span class="header-section-number">2.4</span> ANOVA</h3>
 <p>Here is the analysis of variance</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>exam_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(score <span class="sc">~</span> <span class="fu">factor</span>(seat), <span class="at">data =</span> exam_score) <span class="do">### ANOVA calculations</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(exam_aov) <span class="do">### print ANOVA table</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>exam_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(score <span class="sc">~</span> <span class="fu">factor</span>(seat), <span class="at">data =</span> exam_score) <span class="do">### ANOVA calculations</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(exam_aov) <span class="do">### print ANOVA table</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
@@ -663,7 +662,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 data-number="2.5" class="anchored" data-anchor-id="equal-variance-condition"><span class="header-section-number">2.5</span> Equal Variance Condition</h3>
 <p>Here is our Residual Plot:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(exam_aov, <span class="dv">1</span>, <span class="at">add.smooth =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(exam_aov, <span class="dv">1</span>, <span class="at">add.smooth =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -678,7 +677,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 data-number="2.6" class="anchored" data-anchor-id="normality-condition"><span class="header-section-number">2.6</span> Normality Condition</h3>
 <p>Here is the QQ Plot:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(exam_aov, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(exam_aov, <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -715,7 +714,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p><strong>Note:</strong> As the ANOVA test, the Tukey’s HSD is valid under the normality and equal variance conditions.</p>
 <p>Let us apply the Tukey’s HSD to <span class="math inline">\(\texttt{seat.csv}\)</span>. Let <span class="math inline">\(\mu_1\)</span>, <span class="math inline">\(\mu_2\)</span>, and <span class="math inline">\(\mu_3\)</span> be the unknown expected exam score for <span class="math inline">\(\texttt{Front}\)</span>, <span class="math inline">\(\texttt{Middle}\)</span>, and <span class="math inline">\(\texttt{Back}\)</span>, respectively. Below are the descriptive statistics, ANOVA table, and critical value.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(exam_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(exam_aov)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Tukey multiple comparisons of means
     95% family-wise confidence level
@@ -737,8 +736,8 @@ Back-Middle   -3.916667 -14.56225  6.7289194 0.6234241</code></pre>
 </ul>
 <p>The above calculations can be done using the <span class="math inline">\(\texttt{TukeyHSD}\)</span> function in R (after the ANOVA test).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>hsd <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(exam_aov)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(hsd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>hsd <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(exam_aov)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(hsd)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -868,12 +867,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Print the results of Tukey’s HSD (point estimates, 95% family-wise CIs and p-values) and the graphic of CIs using R</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -902,17 +901,17 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_9491" onsubmit="return validate_form_9491()" method="post">
-<select name="answer_9491">
+<form name="form_84789" onsubmit="return validate_form_84789()" method="post">
+<select name="answer_84789">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_9491"></div>
+<div id="result_84789"></div>
 </form>
-<script>function validate_form_9491() {var x, text; var x = document.forms['form_9491']['answer_9491'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_9491').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_84789() {var x, text; var x = document.forms['form_84789']['answer_84789'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_84789').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_9491').innerText == 'Correct';text = res1;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_84789').innerText == 'Correct';text = res1;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -922,17 +921,17 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_25659" onsubmit="return validate_form_25659()" method="post">
-<select name="answer_25659">
+<form name="form_77711" onsubmit="return validate_form_77711()" method="post">
+<select name="answer_77711">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_25659"></div>
+<div id="result_77711"></div>
 </form>
-<script>function validate_form_25659() {var x, text; var x = document.forms['form_25659']['answer_25659'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_25659').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_77711() {var x, text; var x = document.forms['form_77711']['answer_77711'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_77711').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -942,17 +941,17 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_97758" onsubmit="return validate_form_97758()" method="post">
-<select name="answer_97758">
+<form name="form_87490" onsubmit="return validate_form_87490()" method="post">
+<select name="answer_87490">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_97758"></div>
+<div id="result_87490"></div>
 </form>
-<script>function validate_form_97758() {var x, text; var x = document.forms['form_97758']['answer_97758'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_97758').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_87490() {var x, text; var x = document.forms['form_87490']['answer_87490'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_87490').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -962,17 +961,17 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_53340" onsubmit="return validate_form_53340()" method="post">
-<select name="answer_53340">
+<form name="form_34214" onsubmit="return validate_form_34214()" method="post">
+<select name="answer_34214">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_53340"></div>
+<div id="result_34214"></div>
 </form>
-<script>function validate_form_53340() {var x, text; var x = document.forms['form_53340']['answer_53340'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_53340').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_34214() {var x, text; var x = document.forms['form_34214']['answer_34214'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_34214').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -983,17 +982,17 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 <p>Note - this is an edge case of moderate evidence, but the CI does contain 0.</p>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_74757" onsubmit="return validate_form_74757()" method="post">
-<select name="answer_74757">
+<form name="form_90992" onsubmit="return validate_form_90992()" method="post">
+<select name="answer_90992">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_74757"></div>
+<div id="result_90992"></div>
 </form>
-<script>function validate_form_74757() {var x, text; var x = document.forms['form_74757']['answer_74757'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_74757').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_90992() {var x, text; var x = document.forms['form_90992']['answer_90992'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_90992').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1003,17 +1002,17 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_53236" onsubmit="return validate_form_53236()" method="post">
-<select name="answer_53236">
+<form name="form_48426" onsubmit="return validate_form_48426()" method="post">
+<select name="answer_48426">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_53236"></div>
+<div id="result_48426"></div>
 </form>
-<script>function validate_form_53236() {var x, text; var x = document.forms['form_53236']['answer_53236'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_53236').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_48426() {var x, text; var x = document.forms['form_48426']['answer_48426'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_48426').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1022,12 +1021,12 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 <li>State the conclusion in the context based on the Tukey test. Use accurate language, interpret discernible CIs, and report p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1047,12 +1046,12 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 <li>Create a Residual Plot.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1075,33 +1074,33 @@ Midfielder-Forward  -0.5815703 -1.1656421  0.002501443 0.0512755</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_9155" onsubmit="return validate_form_9155()" method="post">
+<form name="form_65546" onsubmit="return validate_form_65546()" method="post">
 <label>
-<input type="radio" name="answer_9155" id="answer_9155_1" value="There is a sign of violating the equal variance condition.">
+<input type="radio" name="answer_65546" id="answer_65546_1" value="There is a sign of violating the equal variance condition.">
 There is a sign of violating the equal variance condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9155" id="answer_9155_2" value="There is no sign of violating the equal variance condition.">
+<input type="radio" name="answer_65546" id="answer_65546_2" value="There is no sign of violating the equal variance condition.">
 There is no sign of violating the equal variance condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9155" id="answer_9155_3" value="The sample size is at least 30 per group, so violating the equal variance condition is tolerable (if violated)">
+<input type="radio" name="answer_65546" id="answer_65546_3" value="The sample size is at least 30 per group, so violating the equal variance condition is tolerable (if violated)">
 The sample size is at least 30 per group, so violating the equal variance condition is tolerable (if violated)
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9155" id="answer_9155_4" value="None of the above.">
+<input type="radio" name="answer_65546" id="answer_65546_4" value="None of the above.">
 None of the above.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_9155"></div>
+<div id="result_65546"></div>
 </form>
-<script>function validate_form_9155() {var x, text; var x = document.forms['form_9155']['answer_9155'].value;if (x == 'There is no sign of violating the equal variance condition.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_9155').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_65546() {var x, text; var x = document.forms['form_65546']['answer_65546'].value;if (x == 'There is no sign of violating the equal variance condition.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_65546').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1110,12 +1109,12 @@ None of the above.
 <li>Create a QQ Plot for the Residuals</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1138,38 +1137,38 @@ None of the above.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_14824" onsubmit="return validate_form_14824()" method="post">
+<form name="form_59340" onsubmit="return validate_form_59340()" method="post">
 <label>
-<input type="radio" name="answer_14824" id="answer_14824_1" value="There is a sign of violating the normality condition.">
+<input type="radio" name="answer_59340" id="answer_59340_1" value="There is a sign of violating the normality condition.">
 There is a sign of violating the normality condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_14824" id="answer_14824_2" value="There is no sign of violating the normality condition.">
+<input type="radio" name="answer_59340" id="answer_59340_2" value="There is no sign of violating the normality condition.">
 There is no sign of violating the normality condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_14824" id="answer_14824_3" value="The sample size is at least 30 per group, so violating the normality condition is tolerable (if violated).">
+<input type="radio" name="answer_59340" id="answer_59340_3" value="The sample size is at least 30 per group, so violating the normality condition is tolerable (if violated).">
 The sample size is at least 30 per group, so violating the normality condition is tolerable (if violated).
 </label>
 <br>
 <label>
-<input type="radio" name="answer_14824" id="answer_14824_4" value="(A) and (C)">
+<input type="radio" name="answer_59340" id="answer_59340_4" value="(A) and (C)">
 (A) and (C)
 </label>
 <br>
 <label>
-<input type="radio" name="answer_14824" id="answer_14824_5" value="None of the above.">
+<input type="radio" name="answer_59340" id="answer_59340_5" value="None of the above.">
 None of the above.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_14824"></div>
+<div id="result_59340"></div>
 </form>
-<script>function validate_form_14824() {var x, text; var x = document.forms['form_14824']['answer_14824'].value;if (x == '(A) and (C)'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_14824').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_59340() {var x, text; var x = document.forms['form_59340']['answer_59340'].value;if (x == '(A) and (C)'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_59340').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1178,12 +1177,12 @@ None of the above.
 <li>Update your previous conclusion in the context. You must include the following: significance level, sample size, conclusion about <span class="math inline">\(\mu_1\)</span>, <span class="math inline">\(\mu_2\)</span>, and <span class="math inline">\(\mu_3\)</span> in the context, and relevant statistics (T, DFs, and p). Also, refer to descriptive statistics and/or boxplot to argue that which group(s) appear to have greater average(s) than other group(s). Lastly, discuss potential limitation(s) of your data analysis (how the statistical analysis could be better).</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1224,12 +1223,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Print the results of Tukey’s HSD (point estimates, 95% family-wise CIs and p-values) and the graphic of CIs.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1258,17 +1257,17 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_25368" onsubmit="return validate_form_25368()" method="post">
-<select name="answer_25368">
+<form name="form_66544" onsubmit="return validate_form_66544()" method="post">
+<select name="answer_66544">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_25368"></div>
+<div id="result_66544"></div>
 </form>
-<script>function validate_form_25368() {var x, text; var x = document.forms['form_25368']['answer_25368'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_25368').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_66544() {var x, text; var x = document.forms['form_66544']['answer_66544'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_66544').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1278,17 +1277,17 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_83431" onsubmit="return validate_form_83431()" method="post">
-<select name="answer_83431">
+<form name="form_40005" onsubmit="return validate_form_40005()" method="post">
+<select name="answer_40005">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_83431"></div>
+<div id="result_40005"></div>
 </form>
-<script>function validate_form_83431() {var x, text; var x = document.forms['form_83431']['answer_83431'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_83431').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_40005() {var x, text; var x = document.forms['form_40005']['answer_40005'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_40005').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1298,17 +1297,17 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_41286" onsubmit="return validate_form_41286()" method="post">
-<select name="answer_41286">
+<form name="form_13672" onsubmit="return validate_form_13672()" method="post">
+<select name="answer_13672">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_41286"></div>
+<div id="result_13672"></div>
 </form>
-<script>function validate_form_41286() {var x, text; var x = document.forms['form_41286']['answer_41286'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_41286').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_13672() {var x, text; var x = document.forms['form_13672']['answer_13672'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_13672').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct'; res11 = document.getElementById('result_41286').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct'; res11 = document.getElementById('result_13672').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1318,17 +1317,17 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_58144" onsubmit="return validate_form_58144()" method="post">
-<select name="answer_58144">
+<form name="form_43944" onsubmit="return validate_form_43944()" method="post">
+<select name="answer_43944">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_58144"></div>
+<div id="result_43944"></div>
 </form>
-<script>function validate_form_58144() {var x, text; var x = document.forms['form_58144']['answer_58144'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_58144').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_43944() {var x, text; var x = document.forms['form_43944']['answer_43944'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_43944').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct'; res11 = document.getElementById('result_41286').innerText == 'Correct'; res12 = document.getElementById('result_58144').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct'; res11 = document.getElementById('result_13672').innerText == 'Correct'; res12 = document.getElementById('result_43944').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1338,17 +1337,17 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_14314" onsubmit="return validate_form_14314()" method="post">
-<select name="answer_14314">
+<form name="form_78581" onsubmit="return validate_form_78581()" method="post">
+<select name="answer_78581">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_14314"></div>
+<div id="result_78581"></div>
 </form>
-<script>function validate_form_14314() {var x, text; var x = document.forms['form_14314']['answer_14314'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_14314').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_78581() {var x, text; var x = document.forms['form_78581']['answer_78581'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_78581').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct'; res11 = document.getElementById('result_41286').innerText == 'Correct'; res12 = document.getElementById('result_58144').innerText == 'Correct'; res13 = document.getElementById('result_14314').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct'; res11 = document.getElementById('result_13672').innerText == 'Correct'; res12 = document.getElementById('result_43944').innerText == 'Correct'; res13 = document.getElementById('result_78581').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1358,17 +1357,17 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_67943" onsubmit="return validate_form_67943()" method="post">
-<select name="answer_67943">
+<form name="form_55262" onsubmit="return validate_form_55262()" method="post">
+<select name="answer_55262">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_67943"></div>
+<div id="result_55262"></div>
 </form>
-<script>function validate_form_67943() {var x, text; var x = document.forms['form_67943']['answer_67943'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_67943').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_55262() {var x, text; var x = document.forms['form_55262']['answer_55262'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_55262').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct'; res11 = document.getElementById('result_41286').innerText == 'Correct'; res12 = document.getElementById('result_58144').innerText == 'Correct'; res13 = document.getElementById('result_14314').innerText == 'Correct'; res14 = document.getElementById('result_67943').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct'; res11 = document.getElementById('result_13672').innerText == 'Correct'; res12 = document.getElementById('result_43944').innerText == 'Correct'; res13 = document.getElementById('result_78581').innerText == 'Correct'; res14 = document.getElementById('result_55262').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1377,12 +1376,12 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 <li>State the conclusion in the context based on the Tukey test. Use accurate language, interpret discernible CIs, and report p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1400,12 +1399,12 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 <li>Create a Residual Plot.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1428,33 +1427,33 @@ Mazda6-Maxima -3.960000 -7.256013 -0.6639868 0.0143314</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_98827" onsubmit="return validate_form_98827()" method="post">
+<form name="form_72721" onsubmit="return validate_form_72721()" method="post">
 <label>
-<input type="radio" name="answer_98827" id="answer_98827_1" value="There is a sign of violating the equal variance condition.">
+<input type="radio" name="answer_72721" id="answer_72721_1" value="There is a sign of violating the equal variance condition.">
 There is a sign of violating the equal variance condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_98827" id="answer_98827_2" value="There is no sign of violating the equal variance condition.">
+<input type="radio" name="answer_72721" id="answer_72721_2" value="There is no sign of violating the equal variance condition.">
 There is no sign of violating the equal variance condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_98827" id="answer_98827_3" value="The sample size is at least 30 per group, so violating the equal variance condition is tolerable (if violated)">
+<input type="radio" name="answer_72721" id="answer_72721_3" value="The sample size is at least 30 per group, so violating the equal variance condition is tolerable (if violated)">
 The sample size is at least 30 per group, so violating the equal variance condition is tolerable (if violated)
 </label>
 <br>
 <label>
-<input type="radio" name="answer_98827" id="answer_98827_4" value="None of the above.">
+<input type="radio" name="answer_72721" id="answer_72721_4" value="None of the above.">
 None of the above.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_98827"></div>
+<div id="result_72721"></div>
 </form>
-<script>function validate_form_98827() {var x, text; var x = document.forms['form_98827']['answer_98827'].value;if (x == 'There is no sign of violating the equal variance condition.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_98827').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_72721() {var x, text; var x = document.forms['form_72721']['answer_72721'].value;if (x == 'There is no sign of violating the equal variance condition.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_72721').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct'; res11 = document.getElementById('result_41286').innerText == 'Correct'; res12 = document.getElementById('result_58144').innerText == 'Correct'; res13 = document.getElementById('result_14314').innerText == 'Correct'; res14 = document.getElementById('result_67943').innerText == 'Correct'; res15 = document.getElementById('result_98827').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct'; res11 = document.getElementById('result_13672').innerText == 'Correct'; res12 = document.getElementById('result_43944').innerText == 'Correct'; res13 = document.getElementById('result_78581').innerText == 'Correct'; res14 = document.getElementById('result_55262').innerText == 'Correct'; res15 = document.getElementById('result_72721').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1463,12 +1462,12 @@ None of the above.
 <li>Create a QQ Plot for the Residuals</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1491,38 +1490,38 @@ None of the above.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_1274" onsubmit="return validate_form_1274()" method="post">
+<form name="form_3740" onsubmit="return validate_form_3740()" method="post">
 <label>
-<input type="radio" name="answer_1274" id="answer_1274_1" value="There is a sign of violating the normality condition.">
+<input type="radio" name="answer_3740" id="answer_3740_1" value="There is a sign of violating the normality condition.">
 There is a sign of violating the normality condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_1274" id="answer_1274_2" value="There is no sign of violating the normality condition.">
+<input type="radio" name="answer_3740" id="answer_3740_2" value="There is no sign of violating the normality condition.">
 There is no sign of violating the normality condition.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_1274" id="answer_1274_3" value="The sample size is at least 30 per group, so violating the normality condition is tolerable (if violated).">
+<input type="radio" name="answer_3740" id="answer_3740_3" value="The sample size is at least 30 per group, so violating the normality condition is tolerable (if violated).">
 The sample size is at least 30 per group, so violating the normality condition is tolerable (if violated).
 </label>
 <br>
 <label>
-<input type="radio" name="answer_1274" id="answer_1274_4" value="(A) and (C)">
+<input type="radio" name="answer_3740" id="answer_3740_4" value="(A) and (C)">
 (A) and (C)
 </label>
 <br>
 <label>
-<input type="radio" name="answer_1274" id="answer_1274_5" value="None of the above.">
+<input type="radio" name="answer_3740" id="answer_3740_5" value="None of the above.">
 None of the above.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_1274"></div>
+<div id="result_3740"></div>
 </form>
-<script>function validate_form_1274() {var x, text; var x = document.forms['form_1274']['answer_1274'].value;if (x == 'There is no sign of violating the normality condition.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_1274').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_3740() {var x, text; var x = document.forms['form_3740']['answer_3740'].value;if (x == 'There is no sign of violating the normality condition.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_3740').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16;res1 = document.getElementById('result_9491').innerText == 'Correct'; res2 = document.getElementById('result_25659').innerText == 'Correct'; res3 = document.getElementById('result_97758').innerText == 'Correct'; res4 = document.getElementById('result_53340').innerText == 'Correct'; res5 = document.getElementById('result_74757').innerText == 'Correct'; res6 = document.getElementById('result_53236').innerText == 'Correct'; res7 = document.getElementById('result_9155').innerText == 'Correct'; res8 = document.getElementById('result_14824').innerText == 'Correct'; res9 = document.getElementById('result_25368').innerText == 'Correct'; res10 = document.getElementById('result_83431').innerText == 'Correct'; res11 = document.getElementById('result_41286').innerText == 'Correct'; res12 = document.getElementById('result_58144').innerText == 'Correct'; res13 = document.getElementById('result_14314').innerText == 'Correct'; res14 = document.getElementById('result_67943').innerText == 'Correct'; res15 = document.getElementById('result_98827').innerText == 'Correct'; res16 = document.getElementById('result_1274').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16;res1 = document.getElementById('result_84789').innerText == 'Correct'; res2 = document.getElementById('result_77711').innerText == 'Correct'; res3 = document.getElementById('result_87490').innerText == 'Correct'; res4 = document.getElementById('result_34214').innerText == 'Correct'; res5 = document.getElementById('result_90992').innerText == 'Correct'; res6 = document.getElementById('result_48426').innerText == 'Correct'; res7 = document.getElementById('result_65546').innerText == 'Correct'; res8 = document.getElementById('result_59340').innerText == 'Correct'; res9 = document.getElementById('result_66544').innerText == 'Correct'; res10 = document.getElementById('result_40005').innerText == 'Correct'; res11 = document.getElementById('result_13672').innerText == 'Correct'; res12 = document.getElementById('result_43944').innerText == 'Correct'; res13 = document.getElementById('result_78581').innerText == 'Correct'; res14 = document.getElementById('result_55262').innerText == 'Correct'; res15 = document.getElementById('result_72721').innerText == 'Correct'; res16 = document.getElementById('result_3740').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1532,12 +1531,12 @@ None of the above.
 <li>Update your previous conclusion in the context. You must include the following: significance level, sample size, conclusion about <span class="math inline">\(\mu_1\)</span>, <span class="math inline">\(\mu_2\)</span>, and <span class="math inline">\(\mu_3\)</span> in the context, relevant statistics (T, DFs, and p). Also, refer to descriptive statistics and/or boxplot to argue that which group(s) appear to have greater average(s) than other group(s). Lastly, discuss potential limitation(s) of your data analysis (how the statistical analysis could be better).</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1639,14 +1638,13 @@ window._ojs.runtime.interpretFromScriptTags();
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

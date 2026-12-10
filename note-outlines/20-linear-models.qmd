@@ -651,8 +651,6 @@ checkdown::check_question(answer = "child",
 
 b. Multiple-choice: Which column name represents the explanatory variable?
 
-\(A\) $\texttt{father}$; (B) $\texttt{mother}$; (C) $\texttt{midparent}$; (D) $\texttt{sex}$; (E) $\texttt{child}$
-
 ```{r}
 #| label: asn-1-b
 #| echo: false
@@ -721,7 +719,7 @@ galton <- read_csv("data/Galton.csv", show_col_types = FALSE)
 
 gf_point(child ~ midparent, data = galton,
          xlab = "The Midpoint Height of Both Parents (inches)",
-         ylab = "Height of the Child (inches") |> 
+         ylab = "Height of the Child (inches)") |> 
   gf_lm()
 ```
 :::
@@ -734,6 +732,7 @@ f. Report the p-value for the hypothesis testing for the parameter of interest.
 #| label: 1-f
 model_child <- lm(child ~ midparent, data = galton)
 summary(model_child)
+confint(model_child, parm = "midparent")
 ```
 
 p-value < 0.0001
@@ -862,23 +861,105 @@ Download data here: [cigarettes.csv](cigarettes.csv)
 
 a. Multiple-choice: Which column name represents the response variable?
 
-\(A\) $\texttt{state}$; (B) $\texttt{packs}$; (C) $\texttt{price}$; (D) $\texttt{cigarettes}$
+
+```{r}
+#| label: asn-2-a
+#| echo: false
+checkdown::check_question(answer = "packs",
+                          options = c("state",
+                                      "packs",
+                                      "price",
+                                      "cigarettes"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 b. Multiple-choice: Which column name represents the explanatory variable?
 
 \(A\) $\texttt{state}$; (B) $\texttt{packs}$; (C) $\texttt{price}$; (D) $\texttt{cigarettes}$
 
+```{r}
+#| label: asn-2-b
+#| echo: false
+checkdown::check_question(answer = "price",
+                          options = c("state",
+                                      "packs",
+                                      "price",
+                                      "cigarettes"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
+
 c. Multiple-choice: Which of the following represents the null hypothesis $H_0$?
 
 \(A\) $\beta_0 = 0$; (B) $\beta_0 > 0$; (C) $\beta_0 < 0$; (D) $\beta_0 \ne 0$; (E) $\beta_1 = 0$; (F) $\beta_1 > 0$; (G) $\beta_1 < 0$; (H) $\beta_1 \ne 0$
+
+```{r}
+#| label: asn-2-c
+#| echo: false
+checkdown::check_question(answer = "E",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D",
+                                      "E",
+                                      "F",
+                                      "G",
+                                      "H"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
 
 d. Multiple-choice: Which of the following represents the alternative hypothesis $H_1$?
 
 \(A\) $\beta_0 = 0$; (B) $\beta_0 > 0$; (C) $\beta_0 < 0$; (D) $\beta_0 \ne 0$; (E) $\beta_1 = 0$; (F) $\beta_1 > 0$; (G) $\beta_1 < 0$; (H) $\beta_1 \ne 0$
 
+```{r}
+#| label: asn-2-d
+#| echo: false
+checkdown::check_question(answer = "G",
+                          options = c("A",
+                                      "B",
+                                      "C",
+                                      "D",
+                                      "E",
+                                      "F",
+                                      "G",
+                                      "H"),
+                          button_label = "Check Your Answer", 
+                          type = "radio")
+```
+
 e. Provide the scatterplot and superimpose the fitted line. (Include the title and labels with units.)
 
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: 2-e
+cigars <- read_csv("data/cigarettes.csv", show_col_types = FALSE)
+
+gf_point(packs ~ price, data = cigars,
+         ylab = "The annual average number of cigarette packs consumed per person older than 16 per state",
+         xlab = "average price of one pack of cigarettes") |> 
+  gf_lm()
+```
+:::
+
+
 f. Report the p-value for the hypothesis testing for the parameter of interest. [Round to six decimals.]{.underline}
+
+
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: 2-f
+model_cig <- lm(packs ~ price, data = cigars)
+summary(model_cig)
+confint(model_cig, parm = "price")
+```
+
+p-value = 0.000136
+:::
 
 g. Multiple-choice: What is the conclusion at a significance level of $\alpha = 0.05$?
 
@@ -886,29 +967,111 @@ g. Multiple-choice: What is the conclusion at a significance level of $\alpha = 
 
 \(B\) $H_1$
 
+:::{.callout-tip collapse="true"}
+#### Answer
+Very strong evidence against the null in favor of the alternative...
+:::
+
 h. Calculate the lower bound of 95% CI for the slope.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+-62.6498
+:::
 
 i. Calculate the lower bound of 95% CI for the slope.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+-21.88759
+:::
+
 j. Calculate the R-square.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+0.2842
+:::
 
 k. Provide graphics to assess the four linear model conditions.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: 2-k
+#| layout-ncol: 3
+plot(model_cig, 1, add.smooth = FALSE)
+plot(model_cig, 2)
+plot(model_cig, 5)
+```
+:::
+
 l. True or false: There is some evidence of violating the linearity condition.
+
+```{r}
+#| label: asn-2-l
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
 
 m. True or false: There is some evidence of violating the constant condition.
 
-n. True or false: The Shapiro-Wilk test results in a p-value less than 0.05, but violation of normality condition is tolerable because the sample size is larger than 30.
+```{r}
+#| label: asn-2-m
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
+n. True or false: The QQ Plot shows that residuals do not follow the 1:1 line, but violation of normality condition is tolerable because the sample size is larger than 30.
+
+```{r}
+#| label: asn-2-n
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
 
 o. True or false: There is strong evidence of violating the independence condition.
 
+```{r}
+#| label: asn-2-o
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
+
 p. True or false: There is at least one highly influential point according to the Cook's distance.
+
+```{r}
+#| label: asn-2-p
+#| echo: false
+checkdown::check_question(answer = "False",
+                          options = c("True",
+                                      "False"),
+                          type = "select",
+                          button_label = "Check Your Answer")
+```
 
 q. State the conclusion in the context. Your concluding statement shall include: concluding statement of the hypothesis testing (including T, DF, and p), interpretations of the point estimate and 95% CI, interpretation of R-square, and linear model conditions.
 
-
-Note that the data are state-level averages (not individual cigarette consumers). At a significance level of $\alpha = 0.05$, it is statistically significant that the expected annual average cigarette consumption decreases with respect to the average price of cigarettes (T = –4.18, DF = 44, and p < 0.0001). When we compare two states with a 1-dollar difference in the average price of cigarettes, the difference in the expected annual average cigarette consumption is –42.27 packs, and we are 95% confident that the difference is between –62.65 and –21.89. About 28.4% of the variation in the annual average cigarette consumption (packs) is explained by the average price of cigarettes in the state-level data under the linear model. There is some degree of evidence of violating the linearity and constant variance assumptions, and there is one highly influential state (KY).
-
+:::{.callout-tip collapse="true"}
+#### Answer
+Note that the data are state-level averages (not individual cigarette consumers). At a significance level of $\alpha = 0.05$, it is statistically discernible evidence that the expected annual average cigarette consumption decreases with respect to the average price of cigarettes (T = –4.18, DF = 44, and p < 0.0001). When we compare two states with a 1-dollar difference in the average price of cigarettes, the difference in the expected annual average cigarette consumption is –42.27 packs, and we are 95% confident that the true slope is as single value between –62.65 and –21.89. About 28.4% of the variation in the annual average cigarette consumption (packs) is explained by the average price of cigarettes in the state-level data under the linear model. There are no concerns for the conditions of the test, but there is one point of concern (Cook's Distance > 0.5) as an influential point (KY).
+:::
 
 
 #### Problem 3
@@ -916,18 +1079,46 @@ This problem is continued from Problem 2. You probably have identified one highl
 
 ```{r}
 #| label: data-cleaning
-#| eval: false
-cigar2 <- cigar |> 
+cigar2 <- cigars |> 
   filter(packs < 200)
 ```
 
 It has been debatable whether cigarette taxation can raise tobacco company's revenues and reduce tobacco consumption simultaneously. Under the linearity condition, rerun the analysis using the filtered data to estimate $\beta_0$ and $\beta_1$ to answer the following questions.
 
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: new-cig-model
+model_cig2 <- lm(packs ~ price, data = cigar2)
+summary(model_cig2)
+gf_point(packs ~ price, data = cigar2) |> 
+  gf_lm()
+```
+:::
+
 a. As of 1992, the average price of one pack of cigarettes was \$2.31 in one state. Estimate the annual average number of packs consumed per person.
+
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: predict-1
+predict(model_cig2, newdata = data.frame(price = 2.31))
+```
+:::
 
 b. If the average price increases by \$0.25 in the state (\$2.56 per pack), what is the annual average number of packs consumed per person?
 
+:::{.callout-tip collapse="true"}
+#### Answer
+```{r}
+#| label: predict-2
+predict(model_cig2, newdata = data.frame(price = 2.56))
+```
+:::
+
 c. Suppose there is a group of "average tobacco consumers" who consume the annual average number of packs. Is it possible to raise tobacco company's revenues and reduce tobacco consumption simultaneously for this group of people? Explain based on your calculations in parts a and b.
 
-Suppose the average price of one pack of cigarettes is $2.31 in one state. According to the model estimate, the annual average number of packs consumed per person is expected to be $181.31048 - 32.35564(2.31) = 106.569$, and the expected revenue is $2.31 $\times$ 106.569 = $246.17 per person. Now, suppose the average price increases to $2.56 in the state. The annual average number of packs consumed per person is expected to be $181.31048 - 32.35564(2.56) = 98.48$, and the expected revenue is $2.56 $\times$ 98.48 = $252.11 per person. To this end, it appears to be possible to achieve both higher revenues and lower tobacco consumption.
-
+:::{.callout-tip collapse="true"}
+#### Answer
+Suppose the average price of one pack of cigarettes is \$2.31 in one state. According to the model estimate, the annual average number of packs consumed per person is expected to be $181.31048 - 32.35564(2.31) = 106.569$, and the expected revenue is $2.31 $\times$ 106.569 = $246.17 per person. Now, suppose the average price increases to $2.56 in the state. The annual average number of packs consumed per person is expected to be $181.31048 - 32.35564(2.56) = 98.48$, and the expected revenue is $2.56 $\times$ 98.48 = $252.11 per person. To this end, it appears to be possible to achieve both higher revenues and lower tobacco consumption.
+:::

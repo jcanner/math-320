@@ -59,7 +59,7 @@ cor(price ~ area, data = ames)
 ```
 
 
-
+>There is a strong positive correlation (0.7068) between the price of a home and the area of above ground space in Ames, IA. 
 
 
 Create a plot with for the relationship between `price` and `area`, with a linear model overlaid. Describe what you notice about the relationship.  
@@ -86,30 +86,32 @@ summary(model_price)
 
 Write out the model below and interpret the following:  
 
-- y-intercept  
-- slope  
+>y-intercept: The price of a home with 0 square feet of area is expected to be $13,289.634.   
+
+>slope: As the area of a home increases by 1 square foot, the price of the home is expected to increase $111.694.  
 
 
 
 Set up the null and alternative hypothesis verbally and symbolically ($>$, $<$, and $\neq$ might be useful symbols):  
 
-$H_0: \beta_1 = 0$  
+>$H_0: \beta_1 = 0$  the true slope of the linear model between price and area for homes in Ames, IA is zero, there is no linear relationships.  
 
-$H_1: \beta_1 \neq 0$  
+>$H_1: \beta_1 \neq 0$  the true slope of the linear model between price and area for homes in Ames, IA is not equal to zero, there is a linear relationships.  
 
 
 Interpret the p-value in context of the scenario.  
 
-
+>There is a <0.0001 probability of observing t = 54.061 or more extreme assuming the null is true and the true slope of the linear model between price and area for homes in Ames, IA is zero, there is no linear relationships.  
 
 
 Evaluate the strength of evidence against the null hypothesis in the context of the scenario.  
 
-
+>There is very strong evidence against the null hypothesis (t = 54.061, $\alpha = 0.05$, p-value < 0.0001) in favor of the alternative that the true slope of the linear model between price and area for homes in Ames, IA is not equal to zero, there is a linear relationships.
 
 
 Interpret the $R^2$ value (coefficient of determination) in the context of the scenario. How well does our model fit our data?  
 
+>The proportion of variability of price that is explained by the linear model with area for homes in Ames, IA is 0.4995.  
 
 
 
@@ -128,9 +130,17 @@ plot(model_price, 5)  #check for outliers
 
 Evaluate each plot for the relevant conditions. Then determine if we can trust the results of our inference.  
 
+>**L**inearity: The scatterplot shows that a linear model is reasonable given the shape of the data.  
 
+>**I**ndependence of Residuals: The Residual Plot shows no pattern in the residuals with respect to X (area).  
 
+>**N**ormality of Residuals: The QQ Plot has major deviations from the 1:1 line, more than would be expected with the large sample size of n = 2930 in both tails indicating that the cumulative frequency of the residuals does not increase at the same rate as the normal curve. However, because we have a sufficiently large sample size, the t-test will be robust to the violation of Normality.  
 
+>**E**qual Variance of Residuals: The Residual plot shows that the spread of the residuals is not simliar across all values of area (x), it increases as the value of x increases.  
+
+>Outliers: There is one influential point of concern (Cook's Distance > 0.5)  
+
+>Since Equal Variance condition is not satisifed, we cannot trust the results (p-value) because we cannot trust our model for the null distribution is t.  
 
 
 ## (If Time) Evaluating impact of Outliers

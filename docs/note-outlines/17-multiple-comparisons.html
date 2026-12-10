@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,15 +68,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../note-outlines/16-independent-t-tests.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-142d9687c3f711bd3ef1b6bce998d27f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a00848ed57fe9097555b5bd7c001b509.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -123,7 +122,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -808,8 +807,8 @@ F = \frac{ \texttt{MSB} }{ \texttt{MSW} } \, .
 <h3 data-number="5.4" class="anchored" data-anchor-id="example-1-comparing-penguin-body-mass-across-species"><span class="header-section-number">5.4</span> Example 1: Comparing Penguin Body Mass Across Species</h3>
 <p>The <code>penguins</code> data contains size measurements for three penguin species observed on three islands in the Palmer Archipelago, Antarctica. These data were collected from 2007 - 2009 by Dr.&nbsp;Kristen Gorman with the Palmer Station Long Term Ecological Research Program, part of the US Long Term Ecological Research Network. Includes measurements for penguin species, island in Palmer Archipelago, size (flipper length, body mass, bill dimensions), and sex. We are going to focus on body mass.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/penguins.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/penguins.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 9
      id species island    bill_length_mm bill_depth_mm flipper_length_mm
@@ -824,7 +823,7 @@ F = \frac{ \texttt{MSB} }{ \texttt{MSW} } \, .
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(body_mass_g <span class="sc">~</span> species, <span class="at">data =</span> penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(body_mass_g <span class="sc">~</span> species, <span class="at">data =</span> penguins)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     response   species  min     Q1 median   Q3  max     mean       sd   n
 1 body_mass_g    Adelie 2850 3350.0   3700 4000 4775 3700.662 458.5661 151
@@ -837,14 +836,14 @@ F = \frac{ \texttt{MSB} }{ \texttt{MSW} } \, .
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(species <span class="sc">~</span> body_mass_g, <span class="at">data =</span> penguins, </span>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(species <span class="sc">~</span> body_mass_g, <span class="at">data =</span> penguins, </span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill =</span> <span class="sc">~</span>species, <span class="at">alpha =</span> <span class="fl">0.25</span>, </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">"Body Mass (g) of Penguins in the Palmer Archipelago"</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">ylab =</span> <span class="st">"Species"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">height =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="sc">~</span>species) <span class="sc">+</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="st">"none"</span>,</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">fill =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -855,8 +854,8 @@ F = \frac{ \texttt{MSB} }{ \texttt{MSW} } \, .
 </div>
 <p>Set up the null and alternative hypotheses.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mass_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(body_mass_g <span class="sc">~</span> species, <span class="at">data =</span> penguins)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mass_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mass_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(body_mass_g <span class="sc">~</span> species, <span class="at">data =</span> penguins)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mass_aov)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
@@ -875,9 +874,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 data-number="5.5" class="anchored" data-anchor-id="example-2-comparing-adelie-penguin-body-mass-between-islands"><span class="header-section-number">5.5</span> Example 2: Comparing Adelie Penguin Body Mass Between Islands</h3>
 <p>Now let’s compare the body mass for just one species (why is this important?) across islands.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span> </span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span> </span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Adelie"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(adelie)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(adelie)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 9
      id species island    bill_length_mm bill_depth_mm flipper_length_mm
@@ -892,7 +891,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(body_mass_g <span class="sc">~</span> island, <span class="at">data =</span> adelie)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(body_mass_g <span class="sc">~</span> island, <span class="at">data =</span> adelie)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     response    island  min     Q1 median      Q3  max     mean       sd  n
 1 body_mass_g    Biscoe 2850 3387.5   3750 3975.00 4775 3709.659 487.7337 44
@@ -905,14 +904,14 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(island <span class="sc">~</span> body_mass_g, <span class="at">data =</span> adelie, </span>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(island <span class="sc">~</span> body_mass_g, <span class="at">data =</span> adelie, </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill =</span> <span class="sc">~</span>island, <span class="at">alpha =</span> <span class="fl">0.25</span>, </span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">"Body Mass (g) of Adelie Penguins in the Palmer Archipelago"</span>,</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">ylab =</span> <span class="st">"Island"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">height =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="sc">~</span>island) <span class="sc">+</span></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="st">"none"</span>,</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">fill =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -923,8 +922,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p>Set up the null and alternative hypotheses.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mass_adelie_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(body_mass_g <span class="sc">~</span> island, <span class="at">data =</span> adelie)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mass_adelie_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mass_adelie_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(body_mass_g <span class="sc">~</span> island, <span class="at">data =</span> adelie)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mass_adelie_aov)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
@@ -949,12 +948,12 @@ Residuals 148 31528779  213032               </code></pre>
 <li>The […] variance refers to the variability of individual data points from their own group sample average.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -968,12 +967,12 @@ Residuals 148 31528779  213032               </code></pre>
 <li>The […] variance refers to the variability among the group sample averages.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -987,12 +986,12 @@ Residuals 148 31528779  213032               </code></pre>
 <li>In the ANOVA test, a large value of F statistic results in a small value of […] which implies strong evidence for the alternative hypothesis under the assumption of the null hypothesis.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1006,12 +1005,12 @@ Residuals 148 31528779  213032               </code></pre>
 <li>The ANOVA is referred to as an […] test, because it assumes all of the nulls true at once.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1061,12 +1060,12 @@ Residuals 148 31528779  213032               </code></pre>
 </tbody>
 </table>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1123,38 +1122,38 @@ Residuals 148 31528779  213032               </code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_9922" onsubmit="return validate_form_9922()" method="post">
+<form name="form_78712" onsubmit="return validate_form_78712()" method="post">
 <label>
-<input type="radio" name="answer_9922" id="answer_9922_1" value="Researcher A">
+<input type="radio" name="answer_78712" id="answer_78712_1" value="Researcher A">
 Researcher A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9922" id="answer_9922_2" value="Researcher B">
+<input type="radio" name="answer_78712" id="answer_78712_2" value="Researcher B">
 Researcher B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9922" id="answer_9922_3" value="Researcher C">
+<input type="radio" name="answer_78712" id="answer_78712_3" value="Researcher C">
 Researcher C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9922" id="answer_9922_4" value="All researchers had the same result.">
+<input type="radio" name="answer_78712" id="answer_78712_4" value="All researchers had the same result.">
 All researchers had the same result.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_9922" id="answer_9922_5" value="Unable to tell; need full data or ANOVA table.">
+<input type="radio" name="answer_78712" id="answer_78712_5" value="Unable to tell; need full data or ANOVA table.">
 Unable to tell; need full data or ANOVA table.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_9922"></div>
+<div id="result_78712"></div>
 </form>
-<script>function validate_form_9922() {var x, text; var x = document.forms['form_9922']['answer_9922'].value;if (x == 'Researcher C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_9922').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_78712() {var x, text; var x = document.forms['form_78712']['answer_78712'].value;if (x == 'Researcher C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_78712').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_9922').innerText == 'Correct';text = res1;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_78712').innerText == 'Correct';text = res1;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1164,38 +1163,38 @@ Unable to tell; need full data or ANOVA table.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_22912" onsubmit="return validate_form_22912()" method="post">
+<form name="form_78887" onsubmit="return validate_form_78887()" method="post">
 <label>
-<input type="radio" name="answer_22912" id="answer_22912_1" value="Researcher A">
+<input type="radio" name="answer_78887" id="answer_78887_1" value="Researcher A">
 Researcher A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22912" id="answer_22912_2" value="Researcher B">
+<input type="radio" name="answer_78887" id="answer_78887_2" value="Researcher B">
 Researcher B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22912" id="answer_22912_3" value="Researcher C">
+<input type="radio" name="answer_78887" id="answer_78887_3" value="Researcher C">
 Researcher C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22912" id="answer_22912_4" value="All researchers had the same result.">
+<input type="radio" name="answer_78887" id="answer_78887_4" value="All researchers had the same result.">
 All researchers had the same result.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22912" id="answer_22912_5" value="Unable to tell; need full data or ANOVA table.">
+<input type="radio" name="answer_78887" id="answer_78887_5" value="Unable to tell; need full data or ANOVA table.">
 Unable to tell; need full data or ANOVA table.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_22912"></div>
+<div id="result_78887"></div>
 </form>
-<script>function validate_form_22912() {var x, text; var x = document.forms['form_22912']['answer_22912'].value;if (x == 'Researcher B'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_22912').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_78887() {var x, text; var x = document.forms['form_78887']['answer_78887'].value;if (x == 'Researcher B'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_78887').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1205,38 +1204,38 @@ Unable to tell; need full data or ANOVA table.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_22653" onsubmit="return validate_form_22653()" method="post">
+<form name="form_71242" onsubmit="return validate_form_71242()" method="post">
 <label>
-<input type="radio" name="answer_22653" id="answer_22653_1" value="Researcher A">
+<input type="radio" name="answer_71242" id="answer_71242_1" value="Researcher A">
 Researcher A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22653" id="answer_22653_2" value="Researcher B">
+<input type="radio" name="answer_71242" id="answer_71242_2" value="Researcher B">
 Researcher B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22653" id="answer_22653_3" value="Researcher C">
+<input type="radio" name="answer_71242" id="answer_71242_3" value="Researcher C">
 Researcher C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22653" id="answer_22653_4" value="All researchers had the same result.">
+<input type="radio" name="answer_71242" id="answer_71242_4" value="All researchers had the same result.">
 All researchers had the same result.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_22653" id="answer_22653_5" value="Unable to tell; need full data or ANOVA table.">
+<input type="radio" name="answer_71242" id="answer_71242_5" value="Unable to tell; need full data or ANOVA table.">
 Unable to tell; need full data or ANOVA table.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_22653"></div>
+<div id="result_71242"></div>
 </form>
-<script>function validate_form_22653() {var x, text; var x = document.forms['form_22653']['answer_22653'].value;if (x == 'Researcher C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_22653').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_71242() {var x, text; var x = document.forms['form_71242']['answer_71242'].value;if (x == 'Researcher C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_71242').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct'; res3 = document.getElementById('result_22653').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct'; res3 = document.getElementById('result_71242').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1246,38 +1245,38 @@ Unable to tell; need full data or ANOVA table.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_41743" onsubmit="return validate_form_41743()" method="post">
+<form name="form_96247" onsubmit="return validate_form_96247()" method="post">
 <label>
-<input type="radio" name="answer_41743" id="answer_41743_1" value="Researcher A">
+<input type="radio" name="answer_96247" id="answer_96247_1" value="Researcher A">
 Researcher A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_41743" id="answer_41743_2" value="Researcher B">
+<input type="radio" name="answer_96247" id="answer_96247_2" value="Researcher B">
 Researcher B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_41743" id="answer_41743_3" value="Researcher C">
+<input type="radio" name="answer_96247" id="answer_96247_3" value="Researcher C">
 Researcher C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_41743" id="answer_41743_4" value="All researchers had the same result.">
+<input type="radio" name="answer_96247" id="answer_96247_4" value="All researchers had the same result.">
 All researchers had the same result.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_41743" id="answer_41743_5" value="Unable to tell; need full data or ANOVA table.">
+<input type="radio" name="answer_96247" id="answer_96247_5" value="Unable to tell; need full data or ANOVA table.">
 Unable to tell; need full data or ANOVA table.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_41743"></div>
+<div id="result_96247"></div>
 </form>
-<script>function validate_form_41743() {var x, text; var x = document.forms['form_41743']['answer_41743'].value;if (x == 'Researcher B'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_41743').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_96247() {var x, text; var x = document.forms['form_96247']['answer_96247'].value;if (x == 'Researcher B'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_96247').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct'; res3 = document.getElementById('result_22653').innerText == 'Correct'; res4 = document.getElementById('result_41743').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct'; res3 = document.getElementById('result_71242').innerText == 'Correct'; res4 = document.getElementById('result_96247').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1286,12 +1285,12 @@ Unable to tell; need full data or ANOVA table.
 <li>Calculate the p-value for Researcher A. (Hint: Do not waste your work in Problem 2 because the given statistics are identical.) Use <code>1 - pf(F, df1 = [between] , df2 = [within])</code></li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1311,10 +1310,10 @@ Unable to tell; need full data or ANOVA table.
 <p>Exercise scientists believe that maximum speed (km/h) is an indicator of athletes’ physical strength and speed, and it is an important physical ability for team sports played in a field like soccer. Do players have different maximum speed by position, on average? To address this question, let us use the dataset <span class="math inline">\(\texttt{euro-cup.csv}\)</span>, focus on the most recent competition (Euro 2024), and compare the maximum speed of <span class="math inline">\(\texttt{Defender}\)</span>, <span class="math inline">\(\texttt{Foward}\)</span>, and <span class="math inline">\(\texttt{Midfielder}\)</span> (remove <span class="math inline">\(\texttt{Goalkeeper}\)</span>) using the ANOVA. The following code cleans the original data for our objective. Study the code.</p>
 <p>Download the data here: <a href="data/euro-cup.csv">euro-cup.csv</a></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>euro <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/euro-cup.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>euro <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/euro-cup.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>euro_no_gk_2024 <span class="ot">&lt;-</span> euro <span class="sc">|&gt;</span> </span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(position <span class="sc">!=</span> <span class="st">"Goalkeeper"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(event <span class="sc">==</span> <span class="st">"Euro 2024"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(event <span class="sc">==</span> <span class="st">"Euro 2024"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Let <span class="math inline">\(\mu_1\)</span>, <span class="math inline">\(\mu_2\)</span>, and <span class="math inline">\(\mu_3\)</span> (parameters of interest) denote the expected maximum speed of <span class="math inline">\(\texttt{Defender}\)</span>, <span class="math inline">\(\texttt{Foward}\)</span>, and <span class="math inline">\(\texttt{Midfielder}\)</span> among European players in 2024 (population of interest). Answer the following question based on the cleaned data frame <code>euro_no_gk_2024</code>.</p>
 <ol type="a">
@@ -1322,38 +1321,38 @@ Unable to tell; need full data or ANOVA table.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_96578" onsubmit="return validate_form_96578()" method="post">
+<form name="form_21600" onsubmit="return validate_form_21600()" method="post">
 <label>
-<input type="radio" name="answer_96578" id="answer_96578_1" value="μ₁ = μ₂ = μ₃">
+<input type="radio" name="answer_21600" id="answer_21600_1" value="μ₁ = μ₂ = μ₃">
 μ₁ = μ₂ = μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_96578" id="answer_96578_2" value="μ₁ ≠ μ₂ ≠ μ₃">
+<input type="radio" name="answer_21600" id="answer_21600_2" value="μ₁ ≠ μ₂ ≠ μ₃">
 μ₁ ≠ μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_96578" id="answer_96578_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
+<input type="radio" name="answer_21600" id="answer_21600_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
 μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_96578" id="answer_96578_4" value="at least one of the true means is different from another">
+<input type="radio" name="answer_21600" id="answer_21600_4" value="at least one of the true means is different from another">
 at least one of the true means is different from another
 </label>
 <br>
 <label>
-<input type="radio" name="answer_96578" id="answer_96578_5" value="μ₁ < μ₂ < μ₃">
+<input type="radio" name="answer_21600" id="answer_21600_5" value="μ₁ < μ₂ < μ₃">
 μ₁ &lt; μ₂ &lt; μ₃
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_96578"></div>
+<div id="result_21600"></div>
 </form>
-<script>function validate_form_96578() {var x, text; var x = document.forms['form_96578']['answer_96578'].value;if (x == 'μ₁ = μ₂ = μ₃'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_96578').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_21600() {var x, text; var x = document.forms['form_21600']['answer_21600'].value;if (x == 'μ₁ = μ₂ = μ₃'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_21600').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct'; res3 = document.getElementById('result_22653').innerText == 'Correct'; res4 = document.getElementById('result_41743').innerText == 'Correct'; res5 = document.getElementById('result_96578').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct'; res3 = document.getElementById('result_71242').innerText == 'Correct'; res4 = document.getElementById('result_96247').innerText == 'Correct'; res5 = document.getElementById('result_21600').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1363,38 +1362,38 @@ at least one of the true means is different from another
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_85094" onsubmit="return validate_form_85094()" method="post">
+<form name="form_84762" onsubmit="return validate_form_84762()" method="post">
 <label>
-<input type="radio" name="answer_85094" id="answer_85094_1" value="μ₁ = μ₂ = μ₃">
+<input type="radio" name="answer_84762" id="answer_84762_1" value="μ₁ = μ₂ = μ₃">
 μ₁ = μ₂ = μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_85094" id="answer_85094_2" value="μ₁ ≠ μ₂ ≠ μ₃">
+<input type="radio" name="answer_84762" id="answer_84762_2" value="μ₁ ≠ μ₂ ≠ μ₃">
 μ₁ ≠ μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_85094" id="answer_85094_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
+<input type="radio" name="answer_84762" id="answer_84762_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
 μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_85094" id="answer_85094_4" value="at least one of the true means is different from another">
+<input type="radio" name="answer_84762" id="answer_84762_4" value="at least one of the true means is different from another">
 at least one of the true means is different from another
 </label>
 <br>
 <label>
-<input type="radio" name="answer_85094" id="answer_85094_5" value="μ₁ < μ₂ < μ₃">
+<input type="radio" name="answer_84762" id="answer_84762_5" value="μ₁ < μ₂ < μ₃">
 μ₁ &lt; μ₂ &lt; μ₃
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_85094"></div>
+<div id="result_84762"></div>
 </form>
-<script>function validate_form_85094() {var x, text; var x = document.forms['form_85094']['answer_85094'].value;if (x == 'at least one of the true means is different from another'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_85094').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_84762() {var x, text; var x = document.forms['form_84762']['answer_84762'].value;if (x == 'at least one of the true means is different from another'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_84762').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct'; res3 = document.getElementById('result_22653').innerText == 'Correct'; res4 = document.getElementById('result_41743').innerText == 'Correct'; res5 = document.getElementById('result_96578').innerText == 'Correct'; res6 = document.getElementById('result_85094').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct'; res3 = document.getElementById('result_71242').innerText == 'Correct'; res4 = document.getElementById('result_96247').innerText == 'Correct'; res5 = document.getElementById('result_21600').innerText == 'Correct'; res6 = document.getElementById('result_84762').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1403,12 +1402,12 @@ at least one of the true means is different from another
 <li>Provide descriptive statistics and boxplot for the variable of interest by the groups. Describe in words.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1440,12 +1439,12 @@ at least one of the true means is different from another
 <li>Report the F statistic from the ANOVA test.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1467,12 +1466,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1486,12 +1485,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Report the p-value from the ANOVA test.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1505,12 +1504,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>State the conclusion in the context. You must include the following: significance level, sample size, conclusion about <span class="math inline">\(\mu_1\)</span>, <span class="math inline">\(\mu_2\)</span>, and <span class="math inline">\(\mu_3\)</span> in the context, and relevant statistics (T, DFs, and p). Also, refer to descriptive statistics and/or boxplot to argue that which group(s) appear to have greater average(s) than other group(s).</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1535,38 +1534,38 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_86103" onsubmit="return validate_form_86103()" method="post">
+<form name="form_1228" onsubmit="return validate_form_1228()" method="post">
 <label>
-<input type="radio" name="answer_86103" id="answer_86103_1" value="μ₁ = μ₂ = μ₃">
+<input type="radio" name="answer_1228" id="answer_1228_1" value="μ₁ = μ₂ = μ₃">
 μ₁ = μ₂ = μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_86103" id="answer_86103_2" value="μ₁ ≠ μ₂ ≠ μ₃">
+<input type="radio" name="answer_1228" id="answer_1228_2" value="μ₁ ≠ μ₂ ≠ μ₃">
 μ₁ ≠ μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_86103" id="answer_86103_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
+<input type="radio" name="answer_1228" id="answer_1228_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
 μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_86103" id="answer_86103_4" value="at least one of the true means is different from another">
+<input type="radio" name="answer_1228" id="answer_1228_4" value="at least one of the true means is different from another">
 at least one of the true means is different from another
 </label>
 <br>
 <label>
-<input type="radio" name="answer_86103" id="answer_86103_5" value="μ₁ < μ₂ < μ₃">
+<input type="radio" name="answer_1228" id="answer_1228_5" value="μ₁ < μ₂ < μ₃">
 μ₁ &lt; μ₂ &lt; μ₃
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_86103"></div>
+<div id="result_1228"></div>
 </form>
-<script>function validate_form_86103() {var x, text; var x = document.forms['form_86103']['answer_86103'].value;if (x == 'μ₁ = μ₂ = μ₃'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_86103').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_1228() {var x, text; var x = document.forms['form_1228']['answer_1228'].value;if (x == 'μ₁ = μ₂ = μ₃'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_1228').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct'; res3 = document.getElementById('result_22653').innerText == 'Correct'; res4 = document.getElementById('result_41743').innerText == 'Correct'; res5 = document.getElementById('result_96578').innerText == 'Correct'; res6 = document.getElementById('result_85094').innerText == 'Correct'; res7 = document.getElementById('result_86103').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct'; res3 = document.getElementById('result_71242').innerText == 'Correct'; res4 = document.getElementById('result_96247').innerText == 'Correct'; res5 = document.getElementById('result_21600').innerText == 'Correct'; res6 = document.getElementById('result_84762').innerText == 'Correct'; res7 = document.getElementById('result_1228').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1576,38 +1575,38 @@ at least one of the true means is different from another
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_99073" onsubmit="return validate_form_99073()" method="post">
+<form name="form_17243" onsubmit="return validate_form_17243()" method="post">
 <label>
-<input type="radio" name="answer_99073" id="answer_99073_1" value="μ₁ = μ₂ = μ₃">
+<input type="radio" name="answer_17243" id="answer_17243_1" value="μ₁ = μ₂ = μ₃">
 μ₁ = μ₂ = μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_99073" id="answer_99073_2" value="μ₁ ≠ μ₂ ≠ μ₃">
+<input type="radio" name="answer_17243" id="answer_17243_2" value="μ₁ ≠ μ₂ ≠ μ₃">
 μ₁ ≠ μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_99073" id="answer_99073_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
+<input type="radio" name="answer_17243" id="answer_17243_3" value="μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃">
 μ₁ ≠ μ₂, μ₁ ≠ μ₃, and μ₂ ≠ μ₃
 </label>
 <br>
 <label>
-<input type="radio" name="answer_99073" id="answer_99073_4" value="at least one of the true means is different from another">
+<input type="radio" name="answer_17243" id="answer_17243_4" value="at least one of the true means is different from another">
 at least one of the true means is different from another
 </label>
 <br>
 <label>
-<input type="radio" name="answer_99073" id="answer_99073_5" value="μ₁ < μ₂ < μ₃">
+<input type="radio" name="answer_17243" id="answer_17243_5" value="μ₁ < μ₂ < μ₃">
 μ₁ &lt; μ₂ &lt; μ₃
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_99073"></div>
+<div id="result_17243"></div>
 </form>
-<script>function validate_form_99073() {var x, text; var x = document.forms['form_99073']['answer_99073'].value;if (x == 'at least one of the true means is different from another'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_99073').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_17243() {var x, text; var x = document.forms['form_17243']['answer_17243'].value;if (x == 'at least one of the true means is different from another'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_17243').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_9922').innerText == 'Correct'; res2 = document.getElementById('result_22912').innerText == 'Correct'; res3 = document.getElementById('result_22653').innerText == 'Correct'; res4 = document.getElementById('result_41743').innerText == 'Correct'; res5 = document.getElementById('result_96578').innerText == 'Correct'; res6 = document.getElementById('result_85094').innerText == 'Correct'; res7 = document.getElementById('result_86103').innerText == 'Correct'; res8 = document.getElementById('result_99073').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_78712').innerText == 'Correct'; res2 = document.getElementById('result_78887').innerText == 'Correct'; res3 = document.getElementById('result_71242').innerText == 'Correct'; res4 = document.getElementById('result_96247').innerText == 'Correct'; res5 = document.getElementById('result_21600').innerText == 'Correct'; res6 = document.getElementById('result_84762').innerText == 'Correct'; res7 = document.getElementById('result_1228').innerText == 'Correct'; res8 = document.getElementById('result_17243').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1616,12 +1615,12 @@ at least one of the true means is different from another
 <li>Provide descriptive statistics and boxplot for the variable of interest by the groups. Describe in words.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1649,12 +1648,12 @@ at least one of the true means is different from another
 <li>Report the F statistic from the ANOVA test.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1676,12 +1675,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1695,12 +1694,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Report the p-value from the ANOVA test.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1718,12 +1717,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>State the conclusion in the context. You must include the following: significance level, sample size, conclusion about <span class="math inline">\(\mu_1\)</span>, <span class="math inline">\(\mu_2\)</span>, and <span class="math inline">\(\mu_3\)</span> in the context, relevant statistics (T, DFs, and p). Also, refer to descriptive statistics and/or boxplot to argue that which group(s) appear to have greater average(s) than other group(s).</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1822,14 +1821,13 @@ window._ojs.runtime.interpretFromScriptTags();
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

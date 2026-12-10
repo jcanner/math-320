@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,15 +68,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../note-outlines/11-intro-confidence-intervals.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-142d9687c3f711bd3ef1b6bce998d27f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a00848ed57fe9097555b5bd7c001b509.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -123,7 +122,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -613,12 +612,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>A [h…] is an assumption about the population or an unknown parameter.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -632,12 +631,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>A [t… s…] is a statistic which is used for statistical hypothesis testing.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -651,12 +650,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>A [n… h…] is assumed to be true in the procedure of statistical hypothesis testing.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -670,12 +669,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>If data provides evidence strongly against the null hypothesis in favor of the [a… h…], we conclude the [a… h…].</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -689,12 +688,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>[…] refers to conclusion of <span class="math inline">\(H_1\)</span> when <span class="math inline">\(H_0\)</span> is true.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -708,12 +707,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>[…] refers to conclusion of <span class="math inline">\(H_0\)</span> when <span class="math inline">\(H_1\)</span> is true.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -727,12 +726,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>A [s… l…] is denoted by <span class="math inline">\(\alpha\)</span>, and it is a small fixed probability of committing the Type I error.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -746,12 +745,12 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>We can compare a p-value to the [s… l…] to conclude <span class="math inline">\(H_0\)</span> or <span class="math inline">\(H_1\)</span>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -770,17 +769,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_97668" onsubmit="return validate_form_97668()" method="post">
-<select name="answer_97668">
+<form name="form_90699" onsubmit="return validate_form_90699()" method="post">
+<select name="answer_90699">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_97668"></div>
+<div id="result_90699"></div>
 </form>
-<script>function validate_form_97668() {var x, text; var x = document.forms['form_97668']['answer_97668'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_97668').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_90699() {var x, text; var x = document.forms['form_90699']['answer_90699'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_90699').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_97668').innerText == 'Correct';text = res1;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_90699').innerText == 'Correct';text = res1;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -790,17 +789,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_56772" onsubmit="return validate_form_56772()" method="post">
-<select name="answer_56772">
+<form name="form_42602" onsubmit="return validate_form_42602()" method="post">
+<select name="answer_42602">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_56772"></div>
+<div id="result_42602"></div>
 </form>
-<script>function validate_form_56772() {var x, text; var x = document.forms['form_56772']['answer_56772'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_56772').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_42602() {var x, text; var x = document.forms['form_42602']['answer_42602'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_42602').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -810,17 +809,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_9115" onsubmit="return validate_form_9115()" method="post">
-<select name="answer_9115">
+<form name="form_88018" onsubmit="return validate_form_88018()" method="post">
+<select name="answer_88018">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_9115"></div>
+<div id="result_88018"></div>
 </form>
-<script>function validate_form_9115() {var x, text; var x = document.forms['form_9115']['answer_9115'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_9115').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_88018() {var x, text; var x = document.forms['form_88018']['answer_88018'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_88018').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -830,17 +829,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_35722" onsubmit="return validate_form_35722()" method="post">
-<select name="answer_35722">
+<form name="form_69261" onsubmit="return validate_form_69261()" method="post">
+<select name="answer_69261">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_35722"></div>
+<div id="result_69261"></div>
 </form>
-<script>function validate_form_35722() {var x, text; var x = document.forms['form_35722']['answer_35722'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_35722').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_69261() {var x, text; var x = document.forms['form_69261']['answer_69261'].value;if (x == 'True'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_69261').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -850,17 +849,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_42211" onsubmit="return validate_form_42211()" method="post">
-<select name="answer_42211">
+<form name="form_39351" onsubmit="return validate_form_39351()" method="post">
+<select name="answer_39351">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_42211"></div>
+<div id="result_39351"></div>
 </form>
-<script>function validate_form_42211() {var x, text; var x = document.forms['form_42211']['answer_42211'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_42211').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_39351() {var x, text; var x = document.forms['form_39351']['answer_39351'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_39351').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -870,17 +869,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_64312" onsubmit="return validate_form_64312()" method="post">
-<select name="answer_64312">
+<form name="form_66633" onsubmit="return validate_form_66633()" method="post">
+<select name="answer_66633">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_64312"></div>
+<div id="result_66633"></div>
 </form>
-<script>function validate_form_64312() {var x, text; var x = document.forms['form_64312']['answer_64312'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_64312').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_66633() {var x, text; var x = document.forms['form_66633']['answer_66633'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_66633').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -890,17 +889,17 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 </ol>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_90671" onsubmit="return validate_form_90671()" method="post">
-<select name="answer_90671">
+<form name="form_73690" onsubmit="return validate_form_73690()" method="post">
+<select name="answer_73690">
 <option>True</option>
 <option>False</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_90671"></div>
+<div id="result_73690"></div>
 </form>
-<script>function validate_form_90671() {var x, text; var x = document.forms['form_90671']['answer_90671'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_90671').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_73690() {var x, text; var x = document.forms['form_73690']['answer_73690'].value;if (x == 'False'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_73690').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -913,19 +912,19 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>right-sided test</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">2.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">2.1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.01786442</code></pre>
 </div>
@@ -937,19 +936,19 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>left-sided test</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">2.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">2.1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9821356</code></pre>
 </div>
@@ -961,19 +960,19 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <li>two-sided test</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span><span class="sc">*</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">2.1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span><span class="sc">*</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">2.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.03572884</code></pre>
 </div>
@@ -992,38 +991,38 @@ eyJhdHRyIjp7ImNvbXBsZXRpb24iOmZhbHNlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJsYWJlbCI6
 <p>E. <span class="math inline">\(\hat{p} = 0.8\)</span> and <span class="math inline">\(n = 50\)</span></p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_87031" onsubmit="return validate_form_87031()" method="post">
+<form name="form_97065" onsubmit="return validate_form_97065()" method="post">
 <label>
-<input type="radio" name="answer_87031" id="answer_87031_1" value="A">
+<input type="radio" name="answer_97065" id="answer_97065_1" value="A">
 A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87031" id="answer_87031_2" value="B">
+<input type="radio" name="answer_97065" id="answer_97065_2" value="B">
 B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87031" id="answer_87031_3" value="C">
+<input type="radio" name="answer_97065" id="answer_97065_3" value="C">
 C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87031" id="answer_87031_4" value="D,">
+<input type="radio" name="answer_97065" id="answer_97065_4" value="D,">
 D,
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87031" id="answer_87031_5" value="E">
+<input type="radio" name="answer_97065" id="answer_97065_5" value="E">
 E
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_87031"></div>
+<div id="result_97065"></div>
 </form>
-<script>function validate_form_87031() {var x, text; var x = document.forms['form_87031']['answer_87031'].value;if (x == 'C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_87031').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_97065() {var x, text; var x = document.forms['form_97065']['answer_97065'].value;if (x == 'C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_97065').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1034,38 +1033,38 @@ E
 <p>Multiple-choice: Which case results in the smallest p-value in Problem 4?</p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_27202" onsubmit="return validate_form_27202()" method="post">
+<form name="form_23586" onsubmit="return validate_form_23586()" method="post">
 <label>
-<input type="radio" name="answer_27202" id="answer_27202_1" value="A">
+<input type="radio" name="answer_23586" id="answer_23586_1" value="A">
 A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_27202" id="answer_27202_2" value="B">
+<input type="radio" name="answer_23586" id="answer_23586_2" value="B">
 B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_27202" id="answer_27202_3" value="C">
+<input type="radio" name="answer_23586" id="answer_23586_3" value="C">
 C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_27202" id="answer_27202_4" value="D,">
+<input type="radio" name="answer_23586" id="answer_23586_4" value="D,">
 D,
 </label>
 <br>
 <label>
-<input type="radio" name="answer_27202" id="answer_27202_5" value="E">
+<input type="radio" name="answer_23586" id="answer_23586_5" value="E">
 E
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_27202"></div>
+<div id="result_23586"></div>
 </form>
-<script>function validate_form_27202() {var x, text; var x = document.forms['form_27202']['answer_27202'].value;if (x == 'C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_27202').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_23586() {var x, text; var x = document.forms['form_23586']['answer_23586'].value;if (x == 'C'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_23586').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1081,38 +1080,38 @@ E
 <p>E. <span class="math inline">\(\hat{p} = 0.25\)</span> and <span class="math inline">\(n = 200\)</span></p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_90804" onsubmit="return validate_form_90804()" method="post">
+<form name="form_8825" onsubmit="return validate_form_8825()" method="post">
 <label>
-<input type="radio" name="answer_90804" id="answer_90804_1" value="A">
+<input type="radio" name="answer_8825" id="answer_8825_1" value="A">
 A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_90804" id="answer_90804_2" value="B">
+<input type="radio" name="answer_8825" id="answer_8825_2" value="B">
 B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_90804" id="answer_90804_3" value="C">
+<input type="radio" name="answer_8825" id="answer_8825_3" value="C">
 C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_90804" id="answer_90804_4" value="D,">
+<input type="radio" name="answer_8825" id="answer_8825_4" value="D,">
 D,
 </label>
 <br>
 <label>
-<input type="radio" name="answer_90804" id="answer_90804_5" value="E">
+<input type="radio" name="answer_8825" id="answer_8825_5" value="E">
 E
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_90804"></div>
+<div id="result_8825"></div>
 </form>
-<script>function validate_form_90804() {var x, text; var x = document.forms['form_90804']['answer_90804'].value;if (x == 'E'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_90804').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_8825() {var x, text; var x = document.forms['form_8825']['answer_8825'].value;if (x == 'E'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_8825').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1123,38 +1122,38 @@ E
 <p>Multiple-choice: If we test <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\theta = 0.3\)</span> versus <span class="math inline">\(H_1\)</span>: <span class="math inline">\(\theta \ne 0.3\)</span> (two-sided test), which case in Problem 6 results in the smallest p-value?</p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_87707" onsubmit="return validate_form_87707()" method="post">
+<form name="form_60009" onsubmit="return validate_form_60009()" method="post">
 <label>
-<input type="radio" name="answer_87707" id="answer_87707_1" value="A">
+<input type="radio" name="answer_60009" id="answer_60009_1" value="A">
 A
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87707" id="answer_87707_2" value="B">
+<input type="radio" name="answer_60009" id="answer_60009_2" value="B">
 B
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87707" id="answer_87707_3" value="C">
+<input type="radio" name="answer_60009" id="answer_60009_3" value="C">
 C
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87707" id="answer_87707_4" value="D,">
+<input type="radio" name="answer_60009" id="answer_60009_4" value="D,">
 D,
 </label>
 <br>
 <label>
-<input type="radio" name="answer_87707" id="answer_87707_5" value="E">
+<input type="radio" name="answer_60009" id="answer_60009_5" value="E">
 E
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_87707"></div>
+<div id="result_60009"></div>
 </form>
-<script>function validate_form_87707() {var x, text; var x = document.forms['form_87707']['answer_87707'].value;if (x == 'A'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_87707').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_60009() {var x, text; var x = document.forms['form_60009']['answer_60009'].value;if (x == 'A'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_60009').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1165,19 +1164,19 @@ E
 <p>Multiple-choice: Which of the following can be a negative value?</p>
 <div class="cell">
 <div class="cell-output-display no-overflow-x">
-<form name="form_61723" onsubmit="return validate_form_61723()" method="post">
-<select name="answer_61723">
+<form name="form_70541" onsubmit="return validate_form_70541()" method="post">
+<select name="answer_70541">
 <option>sample proportion</option>
 <option>p-value</option>
 <option>Z statistic</option>
 <option>standard error</option>
 </select>
 <input type="submit" value="Check Your Answer">
-<div id="result_61723"></div>
+<div id="result_70541"></div>
 </form>
-<script>function validate_form_61723() {var x, text; var x = document.forms['form_61723']['answer_61723'].value;if (x == 'Z statistic'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_61723').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_70541() {var x, text; var x = document.forms['form_70541']['answer_70541'].value;if (x == 'Z statistic'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_70541').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1194,12 +1193,12 @@ E
 <li>What is the null value in this context? (Numeric answer)</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1214,28 +1213,28 @@ E
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_82000" onsubmit="return validate_form_82000()" method="post">
+<form name="form_55622" onsubmit="return validate_form_55622()" method="post">
 <label>
-<input type="radio" name="answer_82000" id="answer_82000_1" value="right-sided test">
+<input type="radio" name="answer_55622" id="answer_55622_1" value="right-sided test">
 right-sided test
 </label>
 <br>
 <label>
-<input type="radio" name="answer_82000" id="answer_82000_2" value="left-sided test">
+<input type="radio" name="answer_55622" id="answer_55622_2" value="left-sided test">
 left-sided test
 </label>
 <br>
 <label>
-<input type="radio" name="answer_82000" id="answer_82000_3" value="two-sided test">
+<input type="radio" name="answer_55622" id="answer_55622_3" value="two-sided test">
 two-sided test
 </label>
 <br>
 <input type="submit" value="Check Your ">
-<div id="result_82000"></div>
+<div id="result_55622"></div>
 </form>
-<script>function validate_form_82000() {var x, text; var x = document.forms['form_82000']['answer_82000'].value;if (x == 'left-sided test'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_82000').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_55622() {var x, text; var x = document.forms['form_55622']['answer_55622'].value;if (x == 'left-sided test'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_55622').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1244,12 +1243,12 @@ two-sided test
 <li>Calculate the sample proportion of people who approved.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1263,12 +1262,12 @@ two-sided test
 <li>Calculate the standard error.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1282,12 +1281,12 @@ two-sided test
 <li>Calculate the Z statistic.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1301,12 +1300,12 @@ two-sided test
 <li>Calculate the p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1321,28 +1320,28 @@ two-sided test
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_45791" onsubmit="return validate_form_45791()" method="post">
+<form name="form_11223" onsubmit="return validate_form_11223()" method="post">
 <label>
-<input type="radio" name="answer_45791" id="answer_45791_1" value="H₀">
+<input type="radio" name="answer_11223" id="answer_11223_1" value="H₀">
 H₀
 </label>
 <br>
 <label>
-<input type="radio" name="answer_45791" id="answer_45791_2" value="H₁">
+<input type="radio" name="answer_11223" id="answer_11223_2" value="H₁">
 H₁
 </label>
 <br>
 <label>
-<input type="radio" name="answer_45791" id="answer_45791_3" value="Inconclusive">
+<input type="radio" name="answer_11223" id="answer_11223_3" value="Inconclusive">
 Inconclusive
 </label>
 <br>
 <input type="submit" value="Check Your ">
-<div id="result_45791"></div>
+<div id="result_11223"></div>
 </form>
-<script>function validate_form_45791() {var x, text; var x = document.forms['form_45791']['answer_45791'].value;if (x == 'H₁'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_45791').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_11223() {var x, text; var x = document.forms['form_11223']['answer_11223'].value;if (x == 'H₁'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_11223').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct'; res14 = document.getElementById('result_45791').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct'; res14 = document.getElementById('result_11223').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1352,43 +1351,43 @@ Inconclusive
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_57505" onsubmit="return validate_form_57505()" method="post">
+<form name="form_67181" onsubmit="return validate_form_67181()" method="post">
 <label>
-<input type="radio" name="answer_57505" id="answer_57505_1" value="concluding θ = 0.5 when θ > 0.5 is true.">
+<input type="radio" name="answer_67181" id="answer_67181_1" value="concluding θ = 0.5 when θ > 0.5 is true.">
 concluding θ = 0.5 when θ &gt; 0.5 is true.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_57505" id="answer_57505_2" value="concluding θ = 0.5 when θ < 0.5 is true.">
+<input type="radio" name="answer_67181" id="answer_67181_2" value="concluding θ = 0.5 when θ < 0.5 is true.">
 concluding θ = 0.5 when θ &lt; 0.5 is true.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_57505" id="answer_57505_3" value="concluding θ = 0.5 when θ ≠ 0.5 is true.">
+<input type="radio" name="answer_67181" id="answer_67181_3" value="concluding θ = 0.5 when θ ≠ 0.5 is true.">
 concluding θ = 0.5 when θ ≠ 0.5 is true.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_57505" id="answer_57505_4" value="concluding θ > 0.5 when θ = 0.5 is true.">
+<input type="radio" name="answer_67181" id="answer_67181_4" value="concluding θ > 0.5 when θ = 0.5 is true.">
 concluding θ &gt; 0.5 when θ = 0.5 is true.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_57505" id="answer_57505_5" value="concluding θ < 0.5 when θ = 0.5 is true.">
+<input type="radio" name="answer_67181" id="answer_67181_5" value="concluding θ < 0.5 when θ = 0.5 is true.">
 concluding θ &lt; 0.5 when θ = 0.5 is true.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_57505" id="answer_57505_6" value="concluding θ ≠ 0.5 when θ = 0.5 is true.">
+<input type="radio" name="answer_67181" id="answer_67181_6" value="concluding θ ≠ 0.5 when θ = 0.5 is true.">
 concluding θ ≠ 0.5 when θ = 0.5 is true.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_57505"></div>
+<div id="result_67181"></div>
 </form>
-<script>function validate_form_57505() {var x, text; var x = document.forms['form_57505']['answer_57505'].value;if (x == 'concluding θ < 0.5 when θ = 0.5 is true.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_57505').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_67181() {var x, text; var x = document.forms['form_67181']['answer_67181'].value;if (x == 'concluding θ < 0.5 when θ = 0.5 is true.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_67181').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct'; res14 = document.getElementById('result_45791').innerText == 'Correct'; res15 = document.getElementById('result_57505').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct'; res14 = document.getElementById('result_11223').innerText == 'Correct'; res15 = document.getElementById('result_67181').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1398,43 +1397,43 @@ concluding θ ≠ 0.5 when θ = 0.5 is true.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_43806" onsubmit="return validate_form_43806()" method="post">
+<form name="form_90776" onsubmit="return validate_form_90776()" method="post">
 <label>
-<input type="radio" name="answer_43806" id="answer_43806_1" value="The approval rating is 50%.">
+<input type="radio" name="answer_90776" id="answer_90776_1" value="The approval rating is 50%.">
 The approval rating is 50%.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43806" id="answer_43806_2" value="The approval rating is below 50%.">
+<input type="radio" name="answer_90776" id="answer_90776_2" value="The approval rating is below 50%.">
 The approval rating is below 50%.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43806" id="answer_43806_3" value="The sample provides insufficient evidence to conclude that the approval rating is 50%.">
+<input type="radio" name="answer_90776" id="answer_90776_3" value="The sample provides insufficient evidence to conclude that the approval rating is 50%.">
 The sample provides insufficient evidence to conclude that the approval rating is 50%.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43806" id="answer_43806_4" value="The sample provides sufficient evidence to conclude that the approval rating is 50%.">
+<input type="radio" name="answer_90776" id="answer_90776_4" value="The sample provides sufficient evidence to conclude that the approval rating is 50%.">
 The sample provides sufficient evidence to conclude that the approval rating is 50%.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43806" id="answer_43806_5" value="The sample provides insufficient evidence to conclude that the approval rating is below 50%.">
+<input type="radio" name="answer_90776" id="answer_90776_5" value="The sample provides insufficient evidence to conclude that the approval rating is below 50%.">
 The sample provides insufficient evidence to conclude that the approval rating is below 50%.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43806" id="answer_43806_6" value="The sample provides sufficient evidence to conclude that the approval rating is below 50%.">
+<input type="radio" name="answer_90776" id="answer_90776_6" value="The sample provides sufficient evidence to conclude that the approval rating is below 50%.">
 The sample provides sufficient evidence to conclude that the approval rating is below 50%.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_43806"></div>
+<div id="result_90776"></div>
 </form>
-<script>function validate_form_43806() {var x, text; var x = document.forms['form_43806']['answer_43806'].value;if (x == 'The sample provides insufficient evidence to conclude that the approval rating is below 50%.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_43806').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_90776() {var x, text; var x = document.forms['form_90776']['answer_90776'].value;if (x == 'The sample provides insufficient evidence to conclude that the approval rating is below 50%.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_90776').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct'; res14 = document.getElementById('result_45791').innerText == 'Correct'; res15 = document.getElementById('result_57505').innerText == 'Correct'; res16 = document.getElementById('result_43806').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct'; res14 = document.getElementById('result_11223').innerText == 'Correct'; res15 = document.getElementById('result_67181').innerText == 'Correct'; res16 = document.getElementById('result_90776').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1447,12 +1446,12 @@ The sample provides sufficient evidence to conclude that the approval rating is 
 <li>What is the null value in this context? (Numeric answer)</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1467,28 +1466,28 @@ The sample provides sufficient evidence to conclude that the approval rating is 
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_26466" onsubmit="return validate_form_26466()" method="post">
+<form name="form_75534" onsubmit="return validate_form_75534()" method="post">
 <label>
-<input type="radio" name="answer_26466" id="answer_26466_1" value="right-sided test">
+<input type="radio" name="answer_75534" id="answer_75534_1" value="right-sided test">
 right-sided test
 </label>
 <br>
 <label>
-<input type="radio" name="answer_26466" id="answer_26466_2" value="left-sided test">
+<input type="radio" name="answer_75534" id="answer_75534_2" value="left-sided test">
 left-sided test
 </label>
 <br>
 <label>
-<input type="radio" name="answer_26466" id="answer_26466_3" value="two-sided test">
+<input type="radio" name="answer_75534" id="answer_75534_3" value="two-sided test">
 two-sided test
 </label>
 <br>
 <input type="submit" value="Check Your ">
-<div id="result_26466"></div>
+<div id="result_75534"></div>
 </form>
-<script>function validate_form_26466() {var x, text; var x = document.forms['form_26466']['answer_26466'].value;if (x == 'right-sided test'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_26466').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_75534() {var x, text; var x = document.forms['form_75534']['answer_75534'].value;if (x == 'right-sided test'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_75534').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct'; res14 = document.getElementById('result_45791').innerText == 'Correct'; res15 = document.getElementById('result_57505').innerText == 'Correct'; res16 = document.getElementById('result_43806').innerText == 'Correct'; res17 = document.getElementById('result_26466').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16 + res17;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct'; res14 = document.getElementById('result_11223').innerText == 'Correct'; res15 = document.getElementById('result_67181').innerText == 'Correct'; res16 = document.getElementById('result_90776').innerText == 'Correct'; res17 = document.getElementById('result_75534').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16 + res17;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1497,12 +1496,12 @@ two-sided test
 <li>Calculate the sample proportion?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1516,12 +1515,12 @@ two-sided test
 <li>Calculate the standard error.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1535,12 +1534,12 @@ two-sided test
 <li>Calculate the Z statistic.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1554,12 +1553,12 @@ two-sided test
 <li>Calculate the p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1574,28 +1573,28 @@ two-sided test
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_80576" onsubmit="return validate_form_80576()" method="post">
+<form name="form_92141" onsubmit="return validate_form_92141()" method="post">
 <label>
-<input type="radio" name="answer_80576" id="answer_80576_1" value="H₀">
+<input type="radio" name="answer_92141" id="answer_92141_1" value="H₀">
 H₀
 </label>
 <br>
 <label>
-<input type="radio" name="answer_80576" id="answer_80576_2" value="H₁">
+<input type="radio" name="answer_92141" id="answer_92141_2" value="H₁">
 H₁
 </label>
 <br>
 <label>
-<input type="radio" name="answer_80576" id="answer_80576_3" value="Inconclusive">
+<input type="radio" name="answer_92141" id="answer_92141_3" value="Inconclusive">
 Inconclusive
 </label>
 <br>
 <input type="submit" value="Check Your ">
-<div id="result_80576"></div>
+<div id="result_92141"></div>
 </form>
-<script>function validate_form_80576() {var x, text; var x = document.forms['form_80576']['answer_80576'].value;if (x == 'H₀'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_80576').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_92141() {var x, text; var x = document.forms['form_92141']['answer_92141'].value;if (x == 'H₀'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_92141').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17, res18;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct'; res14 = document.getElementById('result_45791').innerText == 'Correct'; res15 = document.getElementById('result_57505').innerText == 'Correct'; res16 = document.getElementById('result_43806').innerText == 'Correct'; res17 = document.getElementById('result_26466').innerText == 'Correct'; res18 = document.getElementById('result_80576').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16 + res17 + res18;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17, res18;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct'; res14 = document.getElementById('result_11223').innerText == 'Correct'; res15 = document.getElementById('result_67181').innerText == 'Correct'; res16 = document.getElementById('result_90776').innerText == 'Correct'; res17 = document.getElementById('result_75534').innerText == 'Correct'; res18 = document.getElementById('result_92141').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16 + res17 + res18;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1605,33 +1604,33 @@ Inconclusive
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_33279" onsubmit="return validate_form_33279()" method="post">
+<form name="form_34565" onsubmit="return validate_form_34565()" method="post">
 <label>
-<input type="radio" name="answer_33279" id="answer_33279_1" value="Assuming H₀ is true, the data provide evidence for H₀.">
+<input type="radio" name="answer_34565" id="answer_34565_1" value="Assuming H₀ is true, the data provide evidence for H₀.">
 Assuming H₀ is true, the data provide evidence for H₀.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_33279" id="answer_33279_2" value="Assuming H₀ is true, the data provide no evidence against H₀.">
+<input type="radio" name="answer_34565" id="answer_34565_2" value="Assuming H₀ is true, the data provide no evidence against H₀.">
 Assuming H₀ is true, the data provide no evidence against H₀.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_33279" id="answer_33279_3" value="Assuming H₁ is true, the data provide evidence for H₁.">
+<input type="radio" name="answer_34565" id="answer_34565_3" value="Assuming H₁ is true, the data provide evidence for H₁.">
 Assuming H₁ is true, the data provide evidence for H₁.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_33279" id="answer_33279_4" value="Assuming H₁ is true, the data provide no evidence against H₁.">
+<input type="radio" name="answer_34565" id="answer_34565_4" value="Assuming H₁ is true, the data provide no evidence against H₁.">
 Assuming H₁ is true, the data provide no evidence against H₁.
 </label>
 <br>
 <input type="submit" value="Check Your ">
-<div id="result_33279"></div>
+<div id="result_34565"></div>
 </form>
-<script>function validate_form_33279() {var x, text; var x = document.forms['form_33279']['answer_33279'].value;if (x == 'Assuming H₀ is true, the data provide no evidence against H₀.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_33279').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_34565() {var x, text; var x = document.forms['form_34565']['answer_34565'].value;if (x == 'Assuming H₀ is true, the data provide no evidence against H₀.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_34565').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17, res18, res19;res1 = document.getElementById('result_97668').innerText == 'Correct'; res2 = document.getElementById('result_56772').innerText == 'Correct'; res3 = document.getElementById('result_9115').innerText == 'Correct'; res4 = document.getElementById('result_35722').innerText == 'Correct'; res5 = document.getElementById('result_42211').innerText == 'Correct'; res6 = document.getElementById('result_64312').innerText == 'Correct'; res7 = document.getElementById('result_90671').innerText == 'Correct'; res8 = document.getElementById('result_87031').innerText == 'Correct'; res9 = document.getElementById('result_27202').innerText == 'Correct'; res10 = document.getElementById('result_90804').innerText == 'Correct'; res11 = document.getElementById('result_87707').innerText == 'Correct'; res12 = document.getElementById('result_61723').innerText == 'Correct'; res13 = document.getElementById('result_82000').innerText == 'Correct'; res14 = document.getElementById('result_45791').innerText == 'Correct'; res15 = document.getElementById('result_57505').innerText == 'Correct'; res16 = document.getElementById('result_43806').innerText == 'Correct'; res17 = document.getElementById('result_26466').innerText == 'Correct'; res18 = document.getElementById('result_80576').innerText == 'Correct'; res19 = document.getElementById('result_33279').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16 + res17 + res18 + res19;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17, res18, res19;res1 = document.getElementById('result_90699').innerText == 'Correct'; res2 = document.getElementById('result_42602').innerText == 'Correct'; res3 = document.getElementById('result_88018').innerText == 'Correct'; res4 = document.getElementById('result_69261').innerText == 'Correct'; res5 = document.getElementById('result_39351').innerText == 'Correct'; res6 = document.getElementById('result_66633').innerText == 'Correct'; res7 = document.getElementById('result_73690').innerText == 'Correct'; res8 = document.getElementById('result_97065').innerText == 'Correct'; res9 = document.getElementById('result_23586').innerText == 'Correct'; res10 = document.getElementById('result_8825').innerText == 'Correct'; res11 = document.getElementById('result_60009').innerText == 'Correct'; res12 = document.getElementById('result_70541').innerText == 'Correct'; res13 = document.getElementById('result_55622').innerText == 'Correct'; res14 = document.getElementById('result_11223').innerText == 'Correct'; res15 = document.getElementById('result_67181').innerText == 'Correct'; res16 = document.getElementById('result_90776').innerText == 'Correct'; res17 = document.getElementById('result_75534').innerText == 'Correct'; res18 = document.getElementById('result_92141').innerText == 'Correct'; res19 = document.getElementById('result_34565').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8 + res9 + res10 + res11 + res12 + res13 + res14 + res15 + res16 + res17 + res18 + res19;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1649,23 +1648,23 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <p>It is a record of suicide attempts in 2009, 2010, and 2021 in a rural population in Shandong, China (Sun et al., 2015).</p>
 <p>Our goal is to answer two questions: (1) Are women more likely to attempt suicide than men? (2) Are there more men who died as a result of suicide attempt than women? Assume that 50% are men and 50% are women in the general population of Shandong, China. You may modify the following R code for answering the following questions.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="do">### data for question (1)</span></span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="do">### data for question (1)</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>shandong <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/ShandongChina.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) </span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="do">### subset the data (those who died) for question (2)</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>shandong_died <span class="ot">&lt;-</span> shandong <span class="sc">|&gt;</span> <span class="fu">filter</span>(Died <span class="sc">==</span> <span class="st">"yes"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>shandong_died <span class="ot">&lt;-</span> shandong <span class="sc">|&gt;</span> <span class="fu">filter</span>(Died <span class="sc">==</span> <span class="st">"yes"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Let us focus on the research question (1) in parts a to e.</em></p>
 <ol type="a">
 <li>Let <span class="math inline">\(\theta\)</span> be the proportion of women among those who attempt suicide in Shandong, China. State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> in terms of <span class="math inline">\(\theta\)</span>. Is it a right-sided test, left-sided test, or two-sided test?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1681,12 +1680,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>Provide a graphic which summarize the relevant data.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1700,12 +1699,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>Report the sample proportion of women among those who attempted suicide in the data, and Z statistic, and p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1721,12 +1720,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>At a significance level <span class="math inline">\(\alpha = 0.05\)</span>, do you conclude <span class="math inline">\(H_0\)</span> or <span class="math inline">\(H_1\)</span>?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1740,12 +1739,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>State the conclusion in the context.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1760,12 +1759,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>How would you define <span class="math inline">\(\theta\)</span> in the context of research question (2)?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1779,12 +1778,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> in terms of <span class="math inline">\(\theta\)</span>. Is it a right-sided test, left-sided test, or two-sided test?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1798,12 +1797,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>Provide a graphic which summarize the relevant data.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1817,12 +1816,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>Report the sample proportion of women among those who attempted suicide in the data, and Z statistic, and p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1836,12 +1835,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>At a significance level <span class="math inline">\(\alpha = 0.05\)</span>, do you conclude <span class="math inline">\(H_0\)</span> or <span class="math inline">\(H_1\)</span>?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1855,12 +1854,12 @@ Assuming H₁ is true, the data provide no evidence against H₁.
 <li>State the conclusion in the context.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1959,14 +1958,13 @@ window._ojs.runtime.interpretFromScriptTags();
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

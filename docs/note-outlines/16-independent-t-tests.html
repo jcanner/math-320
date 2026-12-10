@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,15 +68,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../note-outlines/15-paired-t-tests.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-142d9687c3f711bd3ef1b6bce998d27f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a00848ed57fe9097555b5bd7c001b509.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -123,7 +122,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -551,10 +550,10 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 <h3 data-number="5.1" class="anchored" data-anchor-id="normalitysufficient-sample-size-condition"><span class="header-section-number">5.1</span> Normality/Sufficient Sample Size Condition</h3>
 <p>As in the one-sample t-test, the normality condition can be visually assessed by the <strong>QQ plot</strong> on both samples. If data points of QQ plot substantially deviate from a straight line, it is a sign of violating the normality condition, but this visual assessment is somewhat subjective and vague.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_qq</span>(<span class="sc">~</span>response <span class="sc">|</span> explanatory, <span class="at">data =</span> mydata,</span>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_qq</span>(<span class="sc">~</span>response <span class="sc">|</span> explanatory, <span class="at">data =</span> mydata,</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">xlab =</span> <span class="st">"Theoretical Z-Scores"</span>,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">ylab =</span> <span class="st">"Observed Sample Values"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_qqline</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_qqline</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The violation of the normality condition is not a big concern when <span class="math inline">\(n_1 \ge 30\)</span> and <span class="math inline">\(n_2 \ge 30\)</span>, as the t-test is <strong>robust</strong> to violation of that condition if there is sufficient sample size. In general, the minimum sample size per group, if the normality condition is met, is <span class="math inline">\(n_1 \ge 10\)</span> and <span class="math inline">\(n_2 \ge 10\)</span>.</p>
 </section>
@@ -567,19 +566,19 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 <h2 data-number="6" class="anchored" data-anchor-id="calculations-in-r"><span class="header-section-number">6</span> Calculations in R</h2>
 <p>For the hypothesis test, we can calculate the t-test and p-value as follows:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#equal variance test</span></span>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#equal variance test</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(response <span class="sc">~</span> explanatory, <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="fu">c</span>(<span class="st">"two.sided"</span>, <span class="st">"less"</span>, <span class="st">"greater"</span>), <span class="at">var.equal =</span> <span class="cn">TRUE</span> )</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#unequal variance test</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(response <span class="sc">~</span> explanatory, <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="fu">c</span>(<span class="st">"two.sided"</span>, <span class="st">"less"</span>, <span class="st">"greater"</span>), <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(response <span class="sc">~</span> explanatory, <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="fu">c</span>(<span class="st">"two.sided"</span>, <span class="st">"less"</span>, <span class="st">"greater"</span>), <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>For the confidence interval:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#equal variance ci</span></span>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#equal variance ci</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(response <span class="sc">~</span> explanatory, <span class="at">var.equal =</span> <span class="cn">TRUE</span>, <span class="at">conf.level =</span> <span class="fl">0.95</span>)<span class="sc">$</span>conf.int</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#unequal variance ci</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(response <span class="sc">~</span> explanatory, <span class="at">var.equal =</span> <span class="cn">FALSE</span>, <span class="at">conf.level =</span> <span class="fl">0.95</span>)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(response <span class="sc">~</span> explanatory, <span class="at">var.equal =</span> <span class="cn">FALSE</span>, <span class="at">conf.level =</span> <span class="fl">0.95</span>)<span class="sc">$</span>conf.int</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="case-study-smoking-and-birth-weight" class="level2" data-number="7">
@@ -589,8 +588,8 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 <h3 data-number="7.1" class="anchored" data-anchor-id="exploratory-data-analysis"><span class="header-section-number">7.1</span> Exploratory Data Analysis</h3>
 <p>Let us explore the data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>birthwt <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/birthwt.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="do">### read data</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(birthwt, <span class="dv">5</span>) <span class="do">### first 5 lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>birthwt <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/birthwt.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="do">### read data</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(birthwt, <span class="dv">5</span>) <span class="do">### first 5 lines</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
      id smoke   bwt
@@ -603,7 +602,7 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt) <span class="do">### descriptive stats by group</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">df_stats</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt) <span class="do">### descriptive stats by group</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  response smoke  min     Q1 median    Q3   max     mean       sd   n missing
 1      bwt     N 2.25 5.5200  6.820 7.965 10.98 6.722435 1.655806 115       0
@@ -611,11 +610,11 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(smoke <span class="sc">~</span> bwt, <span class="at">data =</span> birthwt, <span class="co">#note switched order for horizontal boxplots</span></span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_boxplot</span>(smoke <span class="sc">~</span> bwt, <span class="at">data =</span> birthwt, <span class="co">#note switched order for horizontal boxplots</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Birth weight (pounds)"</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Smoked during pregnancy?"</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Sample from the Medical Center in 1986"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">height =</span> <span class="fl">0.1</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_jitter</span>(<span class="at">height =</span> <span class="fl">0.1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -626,8 +625,8 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 </div>
 <p>Clinically, a low birth weight is defined as a birth weight below 5.5 pounds. We can estimate that about 25.2% and 40.5% of babies in the non-smoking group and smoking group have a low birth weight, respectively, as follows.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Note: A low birth weight is defined as bwt &lt; 5.5.</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>((bwt <span class="sc">&lt;</span> <span class="fl">5.5</span>) <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt ) <span class="do">### proportions by group</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Note: A low birth weight is defined as bwt &lt; 5.5.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>((bwt <span class="sc">&lt;</span> <span class="fl">5.5</span>) <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt ) <span class="do">### proportions by group</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        N         Y 
 0.2521739 0.4054054 </code></pre>
@@ -643,10 +642,10 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 <h3 data-number="7.3" class="anchored" data-anchor-id="assessing-normality-condition"><span class="header-section-number">7.3</span> Assessing Normality condition</h3>
 <p>Let us first assess the normality condition using the QQ plot.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_qq</span>(<span class="sc">~</span> bwt <span class="sc">|</span> smoke, <span class="at">data =</span> birthwt,</span>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_qq</span>(<span class="sc">~</span> bwt <span class="sc">|</span> smoke, <span class="at">data =</span> birthwt,</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">xlab =</span> <span class="st">"Theoretical Z-Scores"</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">ylab =</span> <span class="st">"Observed Birth Weights (lbs)"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_qqline</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_qqline</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -671,8 +670,8 @@ n_1 + n_2 - 2 \,\,\, \mathrm{under \,\, equal \,\, variance \,\, condition} \\
 <h3 data-number="7.5" class="anchored" data-anchor-id="two-sample-t-test"><span class="header-section-number">7.5</span> Two-sample T-test</h3>
 <p>Now, let us perform the two-sample t-test for <span class="math inline">\(\mu_N - \mu_Y\)</span> at a significance level of <span class="math inline">\(\alpha = 0.05\)</span> using the <span class="math inline">\(\texttt{t.test}\)</span> function.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt,</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt,</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Two Sample t-test
@@ -693,15 +692,15 @@ mean in group N mean in group Y
 <li>Reorder the variable values in R.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>birthwt2 <span class="ot">&lt;-</span> birthwt <span class="sc">|&gt;</span> </span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">smoke =</span> <span class="fu">factor</span>(smoke, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Y"</span>, <span class="st">"N"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>birthwt2 <span class="ot">&lt;-</span> birthwt <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">smoke =</span> <span class="fu">factor</span>(smoke, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Y"</span>, <span class="st">"N"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ol start="2" type="1">
 <li>Calculate the test statistics and p-value, adjusting the alternative for the level order.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt2,</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="st">"less"</span>, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt2,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="st">"less"</span>, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Two Sample t-test
@@ -721,7 +720,7 @@ mean in group Y mean in group N
 <h3 data-number="7.6" class="anchored" data-anchor-id="confidence-interval-1"><span class="header-section-number">7.6</span> Confidence Interval</h3>
 <p>Let us estimate <span class="math inline">\(\mu_N - \mu_Y\)</span> using the point estimation and 95% CI.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt, <span class="at">conf.level =</span> <span class="fl">0.95</span>, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> birthwt, <span class="at">conf.level =</span> <span class="fl">0.95</span>, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>conf.int</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1597438 1.0880988
 attr(,"conf.level")
@@ -743,28 +742,28 @@ attr(,"conf.level")
 <p>Multiple-choice: Which of the following tests is for comparing the two population means under the normality condition?</p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_81501" onsubmit="return validate_form_81501()" method="post">
+<form name="form_85602" onsubmit="return validate_form_85602()" method="post">
 <label>
-<input type="radio" name="answer_81501" id="answer_81501_1" value="one-sample t-test">
+<input type="radio" name="answer_85602" id="answer_85602_1" value="one-sample t-test">
 one-sample t-test
 </label>
 <br>
 <label>
-<input type="radio" name="answer_81501" id="answer_81501_2" value="two-sample t-test">
+<input type="radio" name="answer_85602" id="answer_85602_2" value="two-sample t-test">
 two-sample t-test
 </label>
 <br>
 <label>
-<input type="radio" name="answer_81501" id="answer_81501_3" value="matched-pairs t-test">
+<input type="radio" name="answer_85602" id="answer_85602_3" value="matched-pairs t-test">
 matched-pairs t-test
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_81501"></div>
+<div id="result_85602"></div>
 </form>
-<script>function validate_form_81501() {var x, text; var x = document.forms['form_81501']['answer_81501'].value;if (x == 'two-sample t-test'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_81501').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_85602() {var x, text; var x = document.forms['form_85602']['answer_85602'].value;if (x == 'two-sample t-test'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_85602').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_81501').innerText == 'Correct';text = res1;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1;res1 = document.getElementById('result_85602').innerText == 'Correct';text = res1;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -774,12 +773,12 @@ matched-pairs t-test
 <h4 data-number="8.0.2" class="anchored" data-anchor-id="problem-2"><span class="header-section-number">8.0.2</span> Problem 2</h4>
 <p>Fill in the blanks. In general, a small p-value is statistical evidence against [part a] in favor of [part b], so we conclude [part c] when a p-value is smaller than a fixed [part d]. (Word choice: p-value, significance level, test statistic, null hypothesis, alternative hypothesis, normality condition)</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -800,38 +799,38 @@ matched-pairs t-test
 <p>Multiple-choice: Which of the following statements is the <u>null hypothesis</u> of <u>two-sample t-test</u>?</p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_24943" onsubmit="return validate_form_24943()" method="post">
+<form name="form_4686" onsubmit="return validate_form_4686()" method="post">
 <label>
-<input type="radio" name="answer_24943" id="answer_24943_1" value="The two populations (groups) have the same average.">
+<input type="radio" name="answer_4686" id="answer_4686_1" value="The two populations (groups) have the same average.">
 The two populations (groups) have the same average.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_24943" id="answer_24943_2" value="The two populations have different averages.">
+<input type="radio" name="answer_4686" id="answer_4686_2" value="The two populations have different averages.">
 The two populations have different averages.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_24943" id="answer_24943_3" value="The two populations follow normal distributions.">
+<input type="radio" name="answer_4686" id="answer_4686_3" value="The two populations follow normal distributions.">
 The two populations follow normal distributions.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_24943" id="answer_24943_4" value="The two populations have the equal variance.">
+<input type="radio" name="answer_4686" id="answer_4686_4" value="The two populations have the equal variance.">
 The two populations have the equal variance.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_24943" id="answer_24943_5" value="The two populations have unequal variances.">
+<input type="radio" name="answer_4686" id="answer_4686_5" value="The two populations have unequal variances.">
 The two populations have unequal variances.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_24943"></div>
+<div id="result_4686"></div>
 </form>
-<script>function validate_form_24943() {var x, text; var x = document.forms['form_24943']['answer_24943'].value;if (x == 'The two populations (groups) have the same average.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_24943').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_4686() {var x, text; var x = document.forms['form_4686']['answer_4686'].value;if (x == 'The two populations (groups) have the same average.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_4686').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct';text = res1 + res2;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -842,38 +841,38 @@ The two populations have unequal variances.
 <p>Multiple-choice: Which of the statements is the <u>alternative hypothesis</u> of <u>two-sample t-test</u>?</p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_94439" onsubmit="return validate_form_94439()" method="post">
+<form name="form_55793" onsubmit="return validate_form_55793()" method="post">
 <label>
-<input type="radio" name="answer_94439" id="answer_94439_1" value="The two populations (groups) have the same average.">
+<input type="radio" name="answer_55793" id="answer_55793_1" value="The two populations (groups) have the same average.">
 The two populations (groups) have the same average.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_94439" id="answer_94439_2" value="The two populations have different averages.">
+<input type="radio" name="answer_55793" id="answer_55793_2" value="The two populations have different averages.">
 The two populations have different averages.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_94439" id="answer_94439_3" value="The two populations follow normal distributions.">
+<input type="radio" name="answer_55793" id="answer_55793_3" value="The two populations follow normal distributions.">
 The two populations follow normal distributions.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_94439" id="answer_94439_4" value="The two populations have the equal variance.">
+<input type="radio" name="answer_55793" id="answer_55793_4" value="The two populations have the equal variance.">
 The two populations have the equal variance.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_94439" id="answer_94439_5" value="The two populations have unequal variances.">
+<input type="radio" name="answer_55793" id="answer_55793_5" value="The two populations have unequal variances.">
 The two populations have unequal variances.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_94439"></div>
+<div id="result_55793"></div>
 </form>
-<script>function validate_form_94439() {var x, text; var x = document.forms['form_94439']['answer_94439'].value;if (x == 'The two populations have different averages.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_94439').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_55793() {var x, text; var x = document.forms['form_55793']['answer_55793'].value;if (x == 'The two populations have different averages.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_55793').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct'; res3 = document.getElementById('result_94439').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct'; res3 = document.getElementById('result_55793').innerText == 'Correct';text = res1 + res2 + res3;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -884,38 +883,38 @@ The two populations have unequal variances.
 <p>Multiple-choice: Which of the statements is a reasonable guess when data points of a QQ plot follow the 1:1 line?</p>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_63094" onsubmit="return validate_form_63094()" method="post">
+<form name="form_87471" onsubmit="return validate_form_87471()" method="post">
 <label>
-<input type="radio" name="answer_63094" id="answer_63094_1" value="The two populations (groups) have the same average.">
+<input type="radio" name="answer_87471" id="answer_87471_1" value="The two populations (groups) have the same average.">
 The two populations (groups) have the same average.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_63094" id="answer_63094_2" value="The two populations have different averages.">
+<input type="radio" name="answer_87471" id="answer_87471_2" value="The two populations have different averages.">
 The two populations have different averages.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_63094" id="answer_63094_3" value="The two populations follow normal distributions.">
+<input type="radio" name="answer_87471" id="answer_87471_3" value="The two populations follow normal distributions.">
 The two populations follow normal distributions.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_63094" id="answer_63094_4" value="The two populations have the equal variance.">
+<input type="radio" name="answer_87471" id="answer_87471_4" value="The two populations have the equal variance.">
 The two populations have the equal variance.
 </label>
 <br>
 <label>
-<input type="radio" name="answer_63094" id="answer_63094_5" value="The two populations have unequal variances.">
+<input type="radio" name="answer_87471" id="answer_87471_5" value="The two populations have unequal variances.">
 The two populations have unequal variances.
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_63094"></div>
+<div id="result_87471"></div>
 </form>
-<script>function validate_form_63094() {var x, text; var x = document.forms['form_63094']['answer_63094'].value;if (x == 'The two populations follow normal distributions.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_63094').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_87471() {var x, text; var x = document.forms['form_87471']['answer_87471'].value;if (x == 'The two populations follow normal distributions.'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_87471').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct'; res3 = document.getElementById('result_94439').innerText == 'Correct'; res4 = document.getElementById('result_63094').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct'; res3 = document.getElementById('result_55793').innerText == 'Correct'; res4 = document.getElementById('result_87471').innerText == 'Correct';text = res1 + res2 + res3 + res4;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -932,12 +931,12 @@ The two populations have unequal variances.
 <li>standard error under the condition of equal variance</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -951,12 +950,12 @@ The two populations have unequal variances.
 <li>degrees of freedom under the condition of equal variance</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -970,12 +969,12 @@ The two populations have unequal variances.
 <li>T statistic under the condition of equal variance</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -989,12 +988,12 @@ The two populations have unequal variances.
 <li>p-value for the left-sided test</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1008,12 +1007,12 @@ The two populations have unequal variances.
 <li>standard error under the condition of unequal variances</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1027,12 +1026,12 @@ The two populations have unequal variances.
 <li>degrees of freedom under the condition of unequal variances</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1046,12 +1045,12 @@ The two populations have unequal variances.
 <li>T statistic under the condition of unequal variances</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1065,12 +1064,12 @@ The two populations have unequal variances.
 <li>p-value for the two-sided test</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1090,33 +1089,33 @@ The two populations have unequal variances.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_65385" onsubmit="return validate_form_65385()" method="post">
+<form name="form_60707" onsubmit="return validate_form_60707()" method="post">
 <label>
-<input type="radio" name="answer_65385" id="answer_65385_1" value="μ_C − μ_I = 0">
+<input type="radio" name="answer_60707" id="answer_60707_1" value="μ_C − μ_I = 0">
 μ_C − μ_I = 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_65385" id="answer_65385_2" value="μ_C − μ_I > 0">
+<input type="radio" name="answer_60707" id="answer_60707_2" value="μ_C − μ_I > 0">
 μ_C − μ_I &gt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_65385" id="answer_65385_3" value="μ_C − μ_I < 0">
+<input type="radio" name="answer_60707" id="answer_60707_3" value="μ_C − μ_I < 0">
 μ_C − μ_I &lt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_65385" id="answer_65385_4" value="μ_C − μ_I ≠ 0">
+<input type="radio" name="answer_60707" id="answer_60707_4" value="μ_C − μ_I ≠ 0">
 μ_C − μ_I ≠ 0
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_65385"></div>
+<div id="result_60707"></div>
 </form>
-<script>function validate_form_65385() {var x, text; var x = document.forms['form_65385']['answer_65385'].value;if (x == 'μ_C − μ_I = 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_65385').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_60707() {var x, text; var x = document.forms['form_60707']['answer_60707'].value;if (x == 'μ_C − μ_I = 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_60707').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct'; res3 = document.getElementById('result_94439').innerText == 'Correct'; res4 = document.getElementById('result_63094').innerText == 'Correct'; res5 = document.getElementById('result_65385').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct'; res3 = document.getElementById('result_55793').innerText == 'Correct'; res4 = document.getElementById('result_87471').innerText == 'Correct'; res5 = document.getElementById('result_60707').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1126,33 +1125,33 @@ The two populations have unequal variances.
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_3368" onsubmit="return validate_form_3368()" method="post">
+<form name="form_17106" onsubmit="return validate_form_17106()" method="post">
 <label>
-<input type="radio" name="answer_3368" id="answer_3368_1" value="μ_C − μ_I = 0">
+<input type="radio" name="answer_17106" id="answer_17106_1" value="μ_C − μ_I = 0">
 μ_C − μ_I = 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_3368" id="answer_3368_2" value="μ_C − μ_I > 0">
+<input type="radio" name="answer_17106" id="answer_17106_2" value="μ_C − μ_I > 0">
 μ_C − μ_I &gt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_3368" id="answer_3368_3" value="μ_C − μ_I < 0">
+<input type="radio" name="answer_17106" id="answer_17106_3" value="μ_C − μ_I < 0">
 μ_C − μ_I &lt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_3368" id="answer_3368_4" value="μ_C − μ_I ≠ 0">
+<input type="radio" name="answer_17106" id="answer_17106_4" value="μ_C − μ_I ≠ 0">
 μ_C − μ_I ≠ 0
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_3368"></div>
+<div id="result_17106"></div>
 </form>
-<script>function validate_form_3368() {var x, text; var x = document.forms['form_3368']['answer_3368'].value;if (x == 'μ_C − μ_I > 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_3368').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_17106() {var x, text; var x = document.forms['form_17106']['answer_17106'].value;if (x == 'μ_C − μ_I > 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_17106').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct'; res3 = document.getElementById('result_94439').innerText == 'Correct'; res4 = document.getElementById('result_63094').innerText == 'Correct'; res5 = document.getElementById('result_65385').innerText == 'Correct'; res6 = document.getElementById('result_3368').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct'; res3 = document.getElementById('result_55793').innerText == 'Correct'; res4 = document.getElementById('result_87471').innerText == 'Correct'; res5 = document.getElementById('result_60707').innerText == 'Correct'; res6 = document.getElementById('result_17106').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1161,12 +1160,12 @@ The two populations have unequal variances.
 <li>Provide descriptive statistics and a boxplot for the variable of interest by the two groups. Describe in words what you notice in the context of the research question.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1193,12 +1192,12 @@ The two populations have unequal variances.
 <li>Create a QQ Plot for the scenario and evaluate the conditions of normality, sufficient sample size, and equal variance.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1214,7 +1213,7 @@ The two populations have unequal variances.
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>(<span class="fl">33.6134</span><span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(<span class="fl">40.01389</span><span class="sc">^</span><span class="dv">2</span>) <span class="co">#greater than 1/4 and less than 4, so equal variance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>(<span class="fl">33.6134</span><span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(<span class="fl">40.01389</span><span class="sc">^</span><span class="dv">2</span>) <span class="co">#greater than 1/4 and less than 4, so equal variance</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.7056727</code></pre>
 </div>
@@ -1227,12 +1226,12 @@ The two populations have unequal variances.
 <li>Use R and <code>t.test()</code> to find the test statistics and p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1260,12 +1259,12 @@ mean in group Control    mean in group Iron
 <li>Report the T statistic.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1279,12 +1278,12 @@ mean in group Control    mean in group Iron
 <li>Calculate the p-value. Interpret the p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1298,12 +1297,12 @@ mean in group Control    mean in group Iron
 <li>From the two-sample t-test, do you conclude <span class="math inline">\(H_0\)</span> or <span class="math inline">\(H_1\)</span> at a significance level of <span class="math inline">\(\alpha = 0.05\)</span>? Evaluate the p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1317,12 +1316,12 @@ mean in group Control    mean in group Iron
 <li>Calculate the lower bound of 95% CI.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1339,12 +1338,12 @@ attr(,"conf.level")
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1358,12 +1357,12 @@ attr(,"conf.level")
 <li>Calculate the upper bound of 95% CI.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1377,12 +1376,12 @@ attr(,"conf.level")
 <li>Interpret the confidence interval.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1396,12 +1395,12 @@ attr(,"conf.level")
 <li>State the conclusion in the context. You must include the following: significance level, sample size, conclusion about <span class="math inline">\(\mu_C - \mu_I\)</span> in the context, relevant statistics (T, DF, and p), point estimate and 95% CI for <span class="math inline">\(\mu_C - \mu_I\)</span>, and units. When you write about the difference in two means, clearly state which group has higher or lower mean.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1421,33 +1420,33 @@ attr(,"conf.level")
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_40288" onsubmit="return validate_form_40288()" method="post">
+<form name="form_56237" onsubmit="return validate_form_56237()" method="post">
 <label>
-<input type="radio" name="answer_40288" id="answer_40288_1" value="μ_R − μ_W = 0">
+<input type="radio" name="answer_56237" id="answer_56237_1" value="μ_R − μ_W = 0">
 μ_R − μ_W = 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_40288" id="answer_40288_2" value="μ_R − μ_W > 0">
+<input type="radio" name="answer_56237" id="answer_56237_2" value="μ_R − μ_W > 0">
 μ_R − μ_W &gt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_40288" id="answer_40288_3" value="μ_R − μ_W < 0">
+<input type="radio" name="answer_56237" id="answer_56237_3" value="μ_R − μ_W < 0">
 μ_R − μ_W &lt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_40288" id="answer_40288_4" value="μ_R − μ_W ≠ 0">
+<input type="radio" name="answer_56237" id="answer_56237_4" value="μ_R − μ_W ≠ 0">
 μ_R − μ_W ≠ 0
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_40288"></div>
+<div id="result_56237"></div>
 </form>
-<script>function validate_form_40288() {var x, text; var x = document.forms['form_40288']['answer_40288'].value;if (x == 'μ_R − μ_W = 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_40288').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_56237() {var x, text; var x = document.forms['form_56237']['answer_56237'].value;if (x == 'μ_R − μ_W = 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_56237').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct'; res3 = document.getElementById('result_94439').innerText == 'Correct'; res4 = document.getElementById('result_63094').innerText == 'Correct'; res5 = document.getElementById('result_65385').innerText == 'Correct'; res6 = document.getElementById('result_3368').innerText == 'Correct'; res7 = document.getElementById('result_40288').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct'; res3 = document.getElementById('result_55793').innerText == 'Correct'; res4 = document.getElementById('result_87471').innerText == 'Correct'; res5 = document.getElementById('result_60707').innerText == 'Correct'; res6 = document.getElementById('result_17106').innerText == 'Correct'; res7 = document.getElementById('result_56237').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1457,33 +1456,33 @@ attr(,"conf.level")
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<form name="form_43669" onsubmit="return validate_form_43669()" method="post">
+<form name="form_66294" onsubmit="return validate_form_66294()" method="post">
 <label>
-<input type="radio" name="answer_43669" id="answer_43669_1" value="μ_R − μ_W = 0">
+<input type="radio" name="answer_66294" id="answer_66294_1" value="μ_R − μ_W = 0">
 μ_R − μ_W = 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43669" id="answer_43669_2" value="μ_R − μ_W > 0">
+<input type="radio" name="answer_66294" id="answer_66294_2" value="μ_R − μ_W > 0">
 μ_R − μ_W &gt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43669" id="answer_43669_3" value="μ_R − μ_W < 0">
+<input type="radio" name="answer_66294" id="answer_66294_3" value="μ_R − μ_W < 0">
 μ_R − μ_W &lt; 0
 </label>
 <br>
 <label>
-<input type="radio" name="answer_43669" id="answer_43669_4" value="μ_R − μ_W ≠ 0">
+<input type="radio" name="answer_66294" id="answer_66294_4" value="μ_R − μ_W ≠ 0">
 μ_R − μ_W ≠ 0
 </label>
 <br>
 <input type="submit" value="Check Your Answer">
-<div id="result_43669"></div>
+<div id="result_66294"></div>
 </form>
-<script>function validate_form_43669() {var x, text; var x = document.forms['form_43669']['answer_43669'].value;if (x == 'μ_R − μ_W ≠ 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_43669').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
+<script>function validate_form_66294() {var x, text; var x = document.forms['form_66294']['answer_66294'].value;if (x == 'μ_R − μ_W ≠ 0'){text = 'Correct';} else {text = 'I have a different answer';} document.getElementById('result_66294').innerHTML = text; evaluate_final_score(); return false;}function evaluate_final_score(){
          element = document.getElementById('checkdown_final_score');
-         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_81501').innerText == 'Correct'; res2 = document.getElementById('result_24943').innerText == 'Correct'; res3 = document.getElementById('result_94439').innerText == 'Correct'; res4 = document.getElementById('result_63094').innerText == 'Correct'; res5 = document.getElementById('result_65385').innerText == 'Correct'; res6 = document.getElementById('result_3368').innerText == 'Correct'; res7 = document.getElementById('result_40288').innerText == 'Correct'; res8 = document.getElementById('result_43669').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
+         if(element === null){return false;} else {var element, text, res1, res2, res3, res4, res5, res6, res7, res8;res1 = document.getElementById('result_85602').innerText == 'Correct'; res2 = document.getElementById('result_4686').innerText == 'Correct'; res3 = document.getElementById('result_55793').innerText == 'Correct'; res4 = document.getElementById('result_87471').innerText == 'Correct'; res5 = document.getElementById('result_60707').innerText == 'Correct'; res6 = document.getElementById('result_17106').innerText == 'Correct'; res7 = document.getElementById('result_56237').innerText == 'Correct'; res8 = document.getElementById('result_66294').innerText == 'Correct';text = res1 + res2 + res3 + res4 + res5 + res6 + res7 + res8;element.innerHTML = text;
          return false;
          }}</script>
 </div>
@@ -1492,12 +1491,12 @@ attr(,"conf.level")
 <li>Provide descriptive statistics and a boxplot for the variable of interest by the two groups. Describe in words what you notice in the context of the research question.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1527,12 +1526,12 @@ attr(,"conf.level")
 <li>Create a QQ Plot for the scenario and evaluate the conditions of normality, sufficient sample size, and equal variance.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1548,7 +1547,7 @@ attr(,"conf.level")
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>(<span class="fl">30.43257</span><span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(<span class="fl">8.44113</span><span class="sc">^</span><span class="dv">2</span>) <span class="co">#greater than 4, so unequal variance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>(<span class="fl">30.43257</span><span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(<span class="fl">8.44113</span><span class="sc">^</span><span class="dv">2</span>) <span class="co">#greater than 4, so unequal variance</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 12.99799</code></pre>
 </div>
@@ -1561,12 +1560,12 @@ attr(,"conf.level")
 <li>Use R and <code>t.test()</code> to find the test statistics and p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1594,12 +1593,12 @@ mean in group Ranch  mean in group Wild
 <li>Report the T statistic.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1613,12 +1612,12 @@ mean in group Ranch  mean in group Wild
 <li>Calculate the p-value. Interpret the p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1632,12 +1631,12 @@ mean in group Ranch  mean in group Wild
 <li>From the two-sample t-test, do you conclude <span class="math inline">\(H_0\)</span> or <span class="math inline">\(H_1\)</span> at a significance level of <span class="math inline">\(\alpha = 0.05\)</span>? Evaluate the p-value.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1651,12 +1650,12 @@ mean in group Ranch  mean in group Wild
 <li>Calculate the lower bound of 95% CI.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1673,12 +1672,12 @@ attr(,"conf.level")
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1692,12 +1691,12 @@ attr(,"conf.level")
 <li>Calculate the upper bound of 95% CI.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1711,12 +1710,12 @@ attr(,"conf.level")
 <li>Interpret the confidence interval.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1730,12 +1729,12 @@ attr(,"conf.level")
 <li>State the conclusion in the context. You must include the following: significance level, sample size, conclusion about <span class="math inline">\(\mu_R - \mu_W\)</span> in the context, relevant statistics (T, DF, and p), point estimate and 95% CI for <span class="math inline">\(\mu_R - \mu_W\)</span>, and units. When you write about the difference in two means, clearly state which group has higher or lower mean.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer
+Answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1830,14 +1829,13 @@ window._ojs.runtime.interpretFromScriptTags();
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

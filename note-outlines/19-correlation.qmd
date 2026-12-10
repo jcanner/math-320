@@ -635,6 +635,8 @@ f. causation
 #### Problem 4 
 The dataset $\texttt{icecream.csv}$ is a sample of 30 randomly selected regions at random months between 1951 and 1953 in the United States. Each data point represents a region, and each column represents the average measure in the region. The column named $\texttt{cons}$ is the average consumption of ice cream per person (in pints), $\texttt{income}$ is the average weekly income per family (in dollars); $\texttt{price}$ is the average price of ice cream (dollars per pint); and $\texttt{temp}$ is the average temperature in the region (in Fahrenheit). Answer the following questions.
 
+Download data here [icecream.csv](data/icecream.csv)
+
 a. Calculate the correlation between $\texttt{cons}$ and $\texttt{income}$.
 
 :::{.callout-tip collapse="true"}
@@ -867,6 +869,8 @@ checkdown::check_question(answer = "Sample 4",
 
 #### Problem 3 
 The dataset $\texttt{Guber99.csv}$ provides information about expenditures of public elementary and secondary schools and SAT scores in the 50 states for the academic year of 1994-95. It is a state-level data, and each row is the average measure of each state. The column $\texttt{verbal}$ is the average SAT verbal score in each state, $\texttt{math}$ is the average SAT math score in each state, $\texttt{perctakers}$ is the percent of eligible students who took SAT in each state, and $\texttt{expendpp}$ is the annual expenditure in public elementary and secondary schools (in \$1,000 per student). The researchers want to know whether the state-average SAT math score can be explained by expenditures of public elementary and secondary schools. It is believed that public education spending should help students' math skills measured by the SAT math score. Answer the following questions.
+
+Download data here [Guber99.csv](data/Guber99.csv)
 
 a. Multiple-choice: Which column represents the explanatory variable of interest?
 
